@@ -1,6 +1,6 @@
 # The Thermodynamic Cost of Active Flow Control: Entropy Production as a Unified Metric for Net Energy Benefit
 
-**Authors:** [Your Name]
+**Authors:** Md Mushfiqur Rahim (ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X)) — Code & data: https://github.com/MD-Mushfiqur123 — Correspondence: 20mahin2020@gmail.com
 **Status:** Preprint draft v1.0 — all numbers below are from the completed simulations in this repository (`results/`, 100% reproducible via `experiments/run_case.py`).
 **Suggested journal ladder:** Phys. Rev. Fluids → Phys. Rev. E → JFM Rapids (short version) → Sci. Rep.
 
@@ -222,7 +222,7 @@ Everything in this repository: `src/` (solver, controllers, metric, audit, RL en
 
 ## Author contributions
 
-[To be completed.]
+Md Mushfiqur Rahim: conceptualization, methodology, software (solver, controllers, metric), investigation, formal analysis, writing (original draft), visualization. All simulations, the audit, and the manuscript were produced end-to-end in this repository.
 
 ## Acknowledgements
 
