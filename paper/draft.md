@@ -83,10 +83,12 @@ Conversion recipe in Appendix A; all code paths in `src/thermo.py` annotated.
   over the last 30,000 of 60,000 steps.
 - Validation (this geometry): Cd = 1.567 ± 0.009, Cl_rms = 0.284,
   St = 0.180 (refs. unconfined 2D: Cd ≈ 1.33–1.40, Cl_rms ≈ 0.25–0.33,
-  St ≈ 0.165–0.17 at Re = 100). The +12–18% Cd offset is consistent with the
-  8.3% blockage ratio (D/H) and the inlet 4D upstream; a 4.2%-blockage
-  confirmation run (600×480, cylinder 10D from the inlet) quantifies the
-  geometry trend. *All cross-case comparisons share one geometry, so these
+  St ≈ 0.165–0.17 at Re = 100). The Cd offset is consistent with the
+  8.3% blockage ratio (D/H) and the inlet 4D upstream; a 4.2%-blockage,
+  10D-inlet confirmation run (600×480) gives Cd = 1.447 ± 0.019,
+  Cl_rms = 0.301, St = 0.170 — i.e. halving the blockage removes ~55% of the
+  Cd offset and brings St within 3% of the unconfined reference 0.165,
+  quantifying the geometry trend. *All cross-case comparisons share one geometry, so these
   offsets cancel in every Δ-quantity reported.*
 - Controllers: steady base blowing (F0 = 2×10⁻⁴, and F0/4 via `--amp 0.25`),
   periodic forcing at the shedding period, opposition feedback (transverse
@@ -138,8 +140,9 @@ Conversion recipe in Appendix A; all code paths in `src/thermo.py` annotated.
   only net-positive controller" survives any actuator efficiency, while the
   break-even *sensing* budget c_p ≈ 10⁻² becomes the binding constraint.
 - Absolute Cd/Cl_rms carry blockage (+8.3% D/H) and inlet-proximity offsets,
-  quantified by the 4.2%-blockage confirmation run; all reported Δ-quantities
-  share one geometry and are immune to these offsets.
+  quantified by the 4.2%-blockage confirmation run (Cd 1.567 → 1.447 when
+  D/H is halved); all reported Δ-quantities share one geometry and are
+  immune to these offsets.
 - Opposition P_act came out slightly negative (−3.6×10⁻⁶): with idealized
   momentum actuators the feedback jets net-extract energy. Real actuators
   cannot extract; we therefore report η_th both with P_act = 0 and with

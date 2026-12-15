@@ -44,7 +44,7 @@ docs/             গবেষণা পরিকল্পনা (বাংল�
 ## ✅ Validation (solver-লেভেল, এই সেশনে যাচাইকৃত)
 - Poiseuille channel (একই halfway-BB কোডপাথ): প্রোফাইল exact-এর ০.২%-এর মধ্যে, wall shear ME বনাম G·H/2 → ratio 1.0001 ✅
 - Forcing: exact momentum injection (Σ c_k Δf_k = F, τ-independent) ✅
-- Cylinder: Cd = 1.567±0.009, Cl_rms = 0.284, St = 0.180 (unconfined 2D ref: 1.33–1.40, 0.25–0.33, 0.165) — পার্থক্য blockage (D/H=8.3%) + inlet 4D দূরত্বের জন্য, ডকুমেন্টেড; ৪.২% blockage confirmation রান `baseline_wide`
+- Cylinder: Cd = 1.567±0.009, Cl_rms = 0.284, St = 0.180 (unconfined 2D ref: 1.33–1.40, 0.25–0.33, 0.165) — পার্থক্য blockage (D/H=8.3%) + inlet 4D দূরত্বের জন্য, ডকুমেন্টেড; ৪.২% blockage রান `baseline_wide`: Cd=1.447±0.019, St=0.170 (offset-এর ~৫৫% চলে যায়)
 - সব তুলনা একই geometry-তে → offset গুলো Δ-তে cancel হয়
 
 ## 📊 পুরো গবেষণা-গল্প
