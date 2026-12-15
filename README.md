@@ -1,34 +1,34 @@
-# AFC-Thermo: অ্যাকটিভ ফ্লো কন্ট্রোলের থার্মোডাইনামিক মূল্য
+# AFC-Thermo: The Thermodynamic Cost of Active Flow Control
 
-**The Thermodynamic Cost of Active Flow Control** — একটি সম্পূর্ণ গবেষণা পাইপলাইন:
-LBM সলভার + ৪টি কন্ট্রোলার + η_th মেট্রিক + কর্পাস-অডিট + Colab RL পাইপলাইন।
+**The Thermodynamic Cost of Active Flow Control: Entropy Production as a Unified Metric for Net Energy Benefit** — a complete research pipeline:
+D2Q9 LBM solver + 4 controllers + the η_th metric + a corpus audit + a Colab RL pipeline.
 
-## ⚡ Quick start (তোমার PC-তে, CPU)
+## ⚡ Quick start (your PC, CPU)
 ```bash
 pip install -r requirements.txt
 python3 experiments/run_case.py baseline --steps 70000 --avg-last 30000 --resume
 python3 experiments/run_case.py steady    --steps 70000 --avg-last 30000 --resume
-python3 src/thermo.py          # η_th টেবিল + প্লট
-python3 src/audit.py           # কর্পাস অডিট (পেপার txt লাগলে)
+python3 src/thermo.py          # η_th table + plots
+python3 src/audit.py           # corpus audit (needs the paper texts)
 ```
 
 ## 📁 Structure
 ```
-src/lbm.py        D2Q9 LBM solver (halfway BB, Guo forcing, checkpoints)
+src/lbm.py        D2Q9 LBM solver (halfway BB, exact momentum-injection forcing, checkpoints)
 src/control.py    steady / periodic / opposition controllers
-src/thermo.py     η_th মেট্রিক + ranking + plots
-src/audit.py      ১০০-পেপার কর্পাসে power-accounting audit
-src/rl.py         Gym-style RL environment (PPO-র জন্য)
-experiments/      run_case.py (checkpoint/resume সহ)
+src/thermo.py     η_th metric + ranking + plots
+src/audit.py      power-accounting audit over the 100-paper corpus
+src/rl.py         Gym-style RL environment (for PPO)
+experiments/      run_case.py (checkpoint/resume), diag_drag.py (force diagnostics)
 results/          time series, summaries, eta_ranking.json, plots
-colab/            ফ্রি Colab GPU-তে RL training + Drive checkpoint
-paper/draft.md    পেপার ড্রাফট
-docs/             গবেষণা পরিকল্পনা (বাংলা), gap analysis
+colab/            free Colab GPU: RL training + Drive checkpoints
+paper/draft.md    paper draft (v0.4)
+docs/             research plan, gap analysis (100-paper corpus), low-budget plan
 ```
 
-## 🔬 মূল ফলাফল (২D, Re=100, 60k স্টেপ — validated solver)
+## 🔬 Main results (2D, Re=100, 60k steps — validated solver)
 
-| কন্ট্রোলার | Cd | ΔCd | P_act | TṠ_extra | η_th (c=0) |
+| Controller | Cd | ΔCd | P_act | TṠ_extra | η_th (c=0) |
 |---|---|---|---|---|---|
 | baseline | 1.567 | — | — | — | — |
 | steady (F0/4) | 1.567 | −0.03% | 3.3e-4 | +1.4e-5 | **−3.4e-4** |
@@ -36,23 +36,23 @@ docs/             গবেষণা পরিকল্পনা (বাংল�
 | periodic (St) | 1.564 | −0.17% | 6.7e-4 | +2.7e-5 | **−6.7e-4** |
 | opposition | **1.483** | **+5.4%** | ≈0 | **−1.7e-4** | **+1.0e-3** ✅ |
 
-**গল্পটা:** ΔCd আর η_th আলাদা গল্প বলে।
-- তিনটা open-loop কন্ট্রোলারই drag বাড়ায় (≤0.2%) — ΔCd-তে "নগণ্য", কিন্তু η_th-তে প্রত্যেকে যা বাঁচাতে পারত তার ২৪–৬৮× পাওয়ার নষ্ট করে।
-- **Opposition control একমাত্র নেট-পজিটিভ**: ৫.৪% ড্র্যাগ-কাট + wake dissipation ৫% কমে + অ্যাকচুয়েটরের গড় কাজ ≈ ০ (blow/suck পাল্টায়); Cl_rms ৪০% কমে।
-- Sensing-বাজেট break-even: c_p ≈ 10⁻² — ΔCd দিয়ে এই সংখ্যা পাওয়া অসম্ভব।
+**The story:** ΔCd and η_th tell different stories.
+- All three open-loop controllers increase drag (≤0.2%) — "negligible" under ΔCd, yet each burns 24–68× more power than any drag power it could conceivably save.
+- **Opposition control is the only net-positive controller**: 5.4% drag cut + wake dissipation down 5% + mean actuator work ≈ 0 (blow/suck alternates); Cl_rms drops 40%.
+- Break-even sensing budget: c_p ≈ 10⁻² — a number ΔCd alone can never produce.
 
-## ✅ Validation (solver-লেভেল, এই সেশনে যাচাইকৃত)
-- Poiseuille channel (একই halfway-BB কোডপাথ): প্রোফাইল exact-এর ০.২%-এর মধ্যে, wall shear ME বনাম G·H/2 → ratio 1.0001 ✅
+## ✅ Validation (solver-level, verified in this project)
+- Poiseuille channel (same halfway-BB code path): profile within 0.2% of exact; wall shear, momentum exchange vs G·H/2 → ratio 1.0001 ✅
 - Forcing: exact momentum injection (Σ c_k Δf_k = F, τ-independent) ✅
-- Cylinder: Cd = 1.567±0.009, Cl_rms = 0.284, St = 0.180 (unconfined 2D ref: 1.33–1.40, 0.25–0.33, 0.165) — পার্থক্য blockage (D/H=8.3%) + inlet 4D দূরত্বের জন্য, ডকুমেন্টেড; ৪.২% blockage রান `baseline_wide`: Cd=1.447±0.019, St=0.170 (offset-এর ~৫৫% চলে যায়)
-- সব তুলনা একই geometry-তে → offset গুলো Δ-তে cancel হয়
+- Cylinder: Cd = 1.567±0.009, Cl_rms = 0.284, St = 0.180 (unconfined 2D refs: 1.33–1.40, 0.25–0.33, 0.165) — the offsets come from the 8.3% blockage (D/H) + the inlet 4D upstream, documented; the 4.2%-blockage run `baseline_wide`: Cd = 1.447±0.019, St = 0.170 (~55% of the offset disappears)
+- All comparisons share one geometry → offsets cancel in every Δ-quantity
 
-## 📊 পুরো গবেষণা-গল্প
-`docs/`-এ বাংলায়: গ্যাপ-বিশ্লেশন (১০০ পেপার পড়া), চূড়ান্ত বিষয়-নির্বাচন, লো-বাজেট পরিকল্পনা।
+## 📊 The full research story
+`docs/` — gap analysis (from reading 100 papers), topic selection, the low-budget plan.
 
-## 🚀 Colab-এ RL training
-`colab/AFC_RL_Colab.ipynb` খোলো → GPU runtime → সেলগুলো ক্রমে চালাও।
-Drive-এ checkpoint হয়, সেশন কাটলে আবার চালু করলেই resume হয়।
+## 🚀 RL training on Colab
+Open `colab/AFC_RL_Colab.ipynb` → GPU runtime → run the cells in order.
+Checkpoints go to Drive; if the session dies, re-run and it resumes.
 
 ## Reproduce
-প্রতিটি কেস checkpoint করে, shell-timeout-safe; `--resume` দিলেই যেখান থেকে ছিল সেখান থেকে চলে।
+Every case checkpoints and survives shell timeouts; with `--resume` it continues where it left off.
