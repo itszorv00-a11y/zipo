@@ -74,6 +74,13 @@ Reports drag (or lift) benefit only & $\sim$47\% \\
 \end{tabular}
 \end{table}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{../results/audit_bars.png}
+\caption{Power-accounting practice across the 15 qualifying AFC papers. Reporting is sporadic and definitionally inconsistent: fewer than half present any net balance, and aerodynamic versus electrical power definitions are used interchangeably.}
+\label{fig:audit}
+\end{figure}
+
 \emph{Interpretation guard:} we do not claim that ``nobody measures power'' --- some communities (synthetic jets, plasma actuators) do. The defensible claims are: power reporting is \textbf{sporadic}, \textbf{definitionally inconsistent}, and \textbf{rarely netted}. It is exactly this inconsistency that motivates a single named metric with an explicit cost table (\S\ref{sec:metric}), because two papers reporting ``power'' can be off by a factor of $1/\eta_{\mathrm{elec}}$ while appearing to describe the same quantity.
 
 \section{The metric}\label{sec:metric}
@@ -135,6 +142,13 @@ $St$ & $0.180$ (FFT-confirmed) & $0.165$ -- $0.17$ & $0.170$ \\
 
 $C_L^{\mathrm{rms}}$ and $St$ fall inside the reference range. The $C_D$ offset is a geometry effect: halving the blockage ratio ($D/H$, from $8.3\%$ to $4.2\%$, with the inlet moved from $4D$ to $10D$ upstream) removes ${\sim}55\%$ of the offset and brings $St$ within $3\%$ of the unconfined value.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{../results/cd_validation.png}
+\caption{Domain-independence validation: running-mean $C_D$ for the standard domain (8.3\% blockage) and the wide domain (4.2\% blockage). Dotted lines mark the averaging-window means; the ${\sim}0.12$ offset is the documented blockage effect.}
+\label{fig:validation}
+\end{figure}
+
 \subsection{Controllers}
 \begin{enumerate}
 \item \textbf{Baseline} --- no actuation.
@@ -182,6 +196,13 @@ All three open-loop controllers \emph{increase} drag slightly ($\Delta C_D < 0$,
 \end{itemize}
 Under $\Delta C_D$ these controllers look harmless; under \etht{} they are engineering dead ends at any amplitude tested. This is the audit's central observation made concrete: \emph{a controller class can populate the literature with ``insignificant'' drag results that are, in energy terms, catastrophic.}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{../results/drag_power_scatter.png}
+\caption{The audit's central finding in one plot: every controller's position on the drag-reduction axis versus the actuator power it consumes (normalized by the baseline drag power). The open-loop controllers spend tens of times their drag effect for a drag \emph{increase}; opposition control alone sits at zero actuator cost with a $5.4\%$ saving.}
+\label{fig:scatter}
+\end{figure}
+
 \subsection{Finding 2: opposition control is net-positive --- and $\Delta C_D$ understates it}
 Opposition control achieves $\Delta C_D = +0.0841$ ($5.4\%$), $C_L^{\mathrm{rms}}$ falls $40\%$ ($0.284 \to 0.171$), and the shedding slows ($St$: $0.180 \to 0.167$, FFT-confirmed) --- the classic signature of wake stabilization. But the thermodynamic ledger reveals more:
 \begin{enumerate}
@@ -189,6 +210,21 @@ Opposition control achieves $\Delta C_D = +0.0841$ ($5.4\%$), $C_L^{\mathrm{rms}
 \item \textbf{The mean actuator work rate is $\approx 0$} ($-3.6\times10^{-6}$): the opposition jets alternate blowing and suction, and on balance extract as much work from the flow as they inject. With idealized momentum actuators we therefore report \etht{} both with $P_{\mathrm{act}} = 0$ and with $|P_{\mathrm{act}}|$; the sign of the conclusion is unchanged ($\etht = +1.02\times10^{-3}$ vs.\ $+1.01\times10^{-3}$).
 \end{enumerate}
 The total net benefit ($+1.02\times10^{-3}$) exceeds the $\Delta C_D$-implied saving ($8.41\times10^{-4}$) by ${\sim}21\%$. A reader of the conventional metric sees ``$5.4\%$''; the thermodynamic accounting shows the true return on the control investment is larger still --- and identifies \emph{why}: feedback that suppresses vortex shedding does not fight the flow, it reduces the entropy the flow produces.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{../results/vorticity_snapshots.png}
+\caption{Instantaneous spanwise vorticity at the end of the averaging window (uncontrolled top, opposition control bottom). Opposition control visibly suppresses and weakens the shed vortices downstream, the direct mechanism behind the $40\%$ $C_L^{\mathrm{rms}}$ reduction and the $5.0\%$ dissipation credit.}
+\label{fig:vorticity}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{../results/cl_series.png}\hfill
+\includegraphics[width=0.49\textwidth]{../results/cl_psd.png}
+\caption{Left: lift-coefficient time series (final ${\sim}30{,}000$ steps); opposition control's fluctuation amplitude is visibly reduced. Right: power spectral density of $C_L$; opposition control shifts the shedding peak from $St = 0.180$ to $0.167$ and lowers its energy, the classic wake-stabilization signature.}
+\label{fig:clpsd}
+\end{figure}
 
 \begin{figure}[t]
 \centering
@@ -215,6 +251,13 @@ $>10^{-2}$ & negative & negative \\
 \end{table}
 
 Opposition control survives any actuator-efficiency penalty (its $P_{\mathrm{act}} \approx 0$ margin is structural: the balance is dominated by $P_{\mathrm{saved}}$ plus the dissipation credit), but it \emph{cannot} survive an arbitrarily expensive sensing/computation chain: the break-even sits at $c_p \approx 1.0\times10^{-2}$ (lattice power units per unit control bandwidth). This converts a fluid-dynamics result into an explicit hardware energy budget --- the kind of number a designer actually needs, and one that $\Delta C_D$ mathematically cannot express.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{../results/eta_vs_sensing.png}
+\caption{\etht{} as a function of the sensing/computation allowance $c_p$ (log scale). Dotted vertical lines mark each controller's break-even: opposition control tolerates $c_p$ up to ${\sim}10^{-2}$, while every open-loop controller is negative at any $c_p$.}
+\label{fig:sensing}
+\end{figure}
 
 \subsection{Finding 4: \etht{} has an interior optimum in amplitude}
 $P_{\mathrm{act}}$ scales linearly with actuator amplitude; $P_{\mathrm{saved}}$ does not (here it \emph{reverses sign} between $F_0/4$ and $F_0$). Consequently \etht{} is a nonlinear function of amplitude with an interior optimum --- which the steady-blowing pair brackets from above: $F_0/4$ is the least-bad open-loop choice ($\etht = -3.37\times10^{-4}$), and both straddle the point where the drag response saturates and reverses. Locating such optima \emph{requires} the metric; a $\Delta C_D$-only study cannot even define what is being optimized (Fig.~\ref{fig:budget}).
