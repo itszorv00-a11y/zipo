@@ -1,8 +1,8 @@
-[opposition] step 8000/60000  cd~1.709  (254s)
-[opposition] step 16000/60000  cd~1.737  (475s)
-[opposition] step 24000/60000  cd~1.739  (698s)
-[opposition] step 32000/60000  cd~1.723  (922s)
-[opposition] step 40000/60000  cd~1.777  (1143s)
-[opposition] step 48000/60000  cd~1.713  (1371s)
-[opposition] step 56000/60000  cd~1.770  (1595s)
-[opposition] DONE: Cd=1.7363+-0.0262  Cl_rms=0.2093  St=0.1466  P_act=3.497e-05  Phi=0.00363
+[opposition] step 8000/60000  cd~1.405  (277s)
+[opposition] step 16000/60000  cd~1.465  (525s)
+[opposition] step 24000/60000  cd~1.475  (770s)
+[opposition] step 32000/60000  cd~1.507  (1009s)
+[opposition] step 40000/60000  cd~1.488  (1252s)
+[opposition] step 48000/60000  cd~1.468  (1453s)
+[opposition] step 56000/60000  cd~1.467  (1629s)
+[opposition] DONE: Cd=1.4830+-0.0155  Cl_rms=0.1711  St=0.1666  P_act=-3.589e-06  Phi=0.00329

@@ -1,0 +1,8 @@
+[periodic] step 8000/60000  cd~2.057  (248s)
+[periodic] step 16000/60000  cd~2.134  (466s)
+[periodic] step 24000/60000  cd~2.139  (683s)
+[periodic] step 32000/60000  cd~2.137  (899s)
+[periodic] step 40000/60000  cd~2.132  (1117s)
+[periodic] step 48000/60000  cd~2.136  (1337s)
+[periodic] step 56000/60000  cd~2.130  (1559s)
+[periodic] DONE: Cd=2.0898+-0.0429  Cl_rms=1.0235  St=0.1766  P_act=6.828e-04  Phi=0.00417

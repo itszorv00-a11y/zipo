@@ -23,7 +23,7 @@ class AFCEnv:
         self.T_shed = D / (0.164 * U0)          # lattice shedding period
         self.ep_len = int(n_periods * self.T_shed)
         self.F0, self.w_act, self.w_cl = F0, w_act, w_cl
-        self.cd_base = 1.356                    # measured baseline (D=20); refine per-D
+        self.cd_base = 1.567                    # measured baseline (D=20, fixed-BB run); refine per-D
         self.obs = np.zeros(5, np.float32)
         self.a = np.zeros(2, np.float32)
         self.t = 0

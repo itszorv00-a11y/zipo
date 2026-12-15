@@ -1,0 +1,4 @@
+[baseline_wide] step 8000/28000  cd~1.602  (537s)
+[baseline_wide] step 16000/28000  cd~2.068  (1076s)
+[baseline_wide] step 24000/28000  cd~2.076  (1626s)
+[baseline_wide] DONE: Cd=2.0771+-0.0335  Cl_rms=1.0582  St=0.1798  P_act=0.000e+00  Phi=0.00451

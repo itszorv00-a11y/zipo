@@ -1,0 +1,8 @@
+[steady] step 8000/60000  cd~2.124  (248s)
+[steady] step 16000/60000  cd~2.080  (466s)
+[steady] step 24000/60000  cd~2.122  (680s)
+[steady] step 32000/60000  cd~2.105  (902s)
+[steady] step 40000/60000  cd~2.117  (1122s)
+[steady] step 48000/60000  cd~2.097  (1337s)
+[steady] step 56000/60000  cd~2.127  (1561s)
+[steady] DONE: Cd=2.1148+-0.0180  Cl_rms=1.0926  St=0.1833  P_act=1.386e-03  Phi=0.00428

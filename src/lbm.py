@@ -10,7 +10,7 @@ import numpy as np
 CX = np.array([0, 1, -1, 0, 0, 1, -1, -1, 1], dtype=np.int64)
 CY = np.array([0, 0, 0, 1, -1, 1, 1, -1, -1], dtype=np.int64)
 W = np.array([4/9] + [1/9]*4 + [1/36]*4, dtype=np.float32)
-OPP = np.array([0, 2, 1, 4, 3, 6, 5, 8, 7], dtype=np.int64)
+OPP = np.array([0, 2, 1, 4, 3, 7, 8, 5, 6], dtype=np.int64)
 
 
 def cylinder_mask(nx: int, ny: int, cx: float, cy: float, D: int) -> np.ndarray:
@@ -60,18 +60,12 @@ class LBM:
     def step(self):
         f = self.f
         nx, ny = self.nx, self.ny
-        # --- collision (BGK + Guo forcing) ---
+        # --- collision (BGK); force applied after streaming (exact momentum injection) ---
         rho = f.sum(axis=0)
         ux = (f[1] - f[2] + f[5] - f[6] - f[7] + f[8]) / rho
         uy = (f[3] - f[4] + f[5] + f[6] - f[7] - f[8]) / rho
-        ux = ux + self.F[..., 0] / rho        # Guo pre-collision velocity shift
-        uy = uy + self.F[..., 1] / rho
         feq = self._equilibrium(rho, ux, uy)
-        # Guo source term S_k = w_k (1 - 1/(2 tau)) * 3 c_k . F
-        cf = 3.0 * (1.0 - 1.0 / (2 * self.tau))
-        S = cf * W[:, None, None] * (CX[:, None, None] * self.F[..., 0][None] +
-                                     CY[:, None, None] * self.F[..., 1][None])
-        f = f + (feq - f) / self.tau + S.astype(self.dtype)
+        f = f + (feq - f) / self.tau
         # --- streaming (periodic wrap then fix boundaries) ---
         for k in range(9):
             if CX[k]:
@@ -84,6 +78,11 @@ class LBM:
             m = self.fluid & np.roll(self.solid, (-CX[k], -CY[k]), (0, 1))
             if m.any():
                 f[OPP[k]][m] = np.roll(f[k], (-CX[k], -CY[k]), (0, 1))[m]
+        # actuator forcing: exact momentum injection, sum_k c_k * (w_k 3 c_k.F) = F
+        Fx, Fy = self.F[..., 0], self.F[..., 1]
+        if Fx.any() or Fy.any():
+            cF = CX[:, None, None] * Fx[None] + CY[:, None, None] * Fy[None]
+            f += (3.0 * W[:, None, None] * cF).astype(self.dtype) * self.fluid[None]
         # inlet: reconstruct only incoming populations (k with CX>0) from eq(rho=1,U0)
         # outgoing populations keep their streamed values -> mass-conserving
         feq_in = self._equilibrium(1.0, self.U0, 0.0).astype(self.dtype)

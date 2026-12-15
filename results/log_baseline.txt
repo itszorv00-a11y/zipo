@@ -1,8 +1,8 @@
-[baseline] step 8000/60000  cd~1.661  (244s)
-[baseline] step 16000/60000  cd~2.065  (455s)
-[baseline] step 24000/60000  cd~2.088  (667s)
-[baseline] step 32000/60000  cd~2.079  (885s)
-[baseline] step 40000/60000  cd~2.070  (1099s)
-[baseline] step 48000/60000  cd~2.063  (1318s)
-[baseline] step 56000/60000  cd~2.058  (1531s)
-[baseline] DONE: Cd=2.1086+-0.0382  Cl_rms=1.0800  St=0.1766  P_act=0.000e+00  Phi=0.00406
+[baseline] step 8000/60000  cd~1.382  (172s)
+[baseline] step 16000/60000  cd~1.555  (351s)
+[baseline] step 24000/60000  cd~1.576  (531s)
+[baseline] step 32000/60000  cd~1.571  (711s)
+[baseline] step 40000/60000  cd~1.556  (887s)
+[baseline] step 48000/60000  cd~1.566  (1063s)
+[baseline] step 56000/60000  cd~1.581  (1243s)
+[baseline] DONE: Cd=1.5671+-0.0087  Cl_rms=0.2835  St=0.1799  P_act=0.000e+00  Phi=0.00343

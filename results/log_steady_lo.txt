@@ -1,8 +1,8 @@
-[steady_lo] step 8000/60000  cd~1.971  (256s)
-[steady_lo] step 16000/60000  cd~2.098  (481s)
-[steady_lo] step 24000/60000  cd~2.134  (702s)
-[steady_lo] step 32000/60000  cd~2.154  (924s)
-[steady_lo] step 40000/60000  cd~2.139  (1149s)
-[steady_lo] step 48000/60000  cd~2.087  (1369s)
-[steady_lo] step 56000/60000  cd~2.065  (1595s)
-[steady_lo] DONE: Cd=2.1110+-0.0320  Cl_rms=1.0850  St=0.1766  P_act=3.305e-04  Phi=0.00412
+[steady_lo] step 8000/60000  cd~1.472  (279s)
+[steady_lo] step 16000/60000  cd~1.558  (534s)
+[steady_lo] step 24000/60000  cd~1.571  (781s)
+[steady_lo] step 32000/60000  cd~1.568  (1019s)
+[steady_lo] step 40000/60000  cd~1.559  (1264s)
+[steady_lo] step 48000/60000  cd~1.575  (1462s)
+[steady_lo] step 56000/60000  cd~1.563  (1643s)
+[steady_lo] DONE: Cd=1.5666+-0.0074  Cl_rms=0.2832  St=0.1799  P_act=3.275e-04  Phi=0.00345
