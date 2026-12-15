@@ -14,9 +14,10 @@ RESULTS = os.path.join(os.path.dirname(__file__), "..", "results")
 CKPT = os.path.join(RESULTS, "ckpt_{case}.npz")
 
 
-def run(case: str, total_steps: int, avg_last: int, resume: bool, amp: float = 1.0, max_sec: float = 500.0):
+def run(case: str, total_steps: int, avg_last: int, resume: bool, amp: float = 1.0, max_sec: float = 500.0,
+        nx: int = 400, ny: int = 240, cyl_x: float = 80.0, cyl_y: float = 120.0):
     os.makedirs(RESULTS, exist_ok=True)
-    sim = LBM()
+    sim = LBM(nx=nx, ny=ny, cyl_x=cyl_x, cyl_y=cyl_y)
     ctrl = make_controller(case, sim, amp=amp) if case.startswith("steady") else make_controller(case, sim)
     step = 0
     series = {k: [] for k in ("step", "cd", "cl", "p_act", "phi")}
@@ -92,5 +93,9 @@ if __name__ == "__main__":
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--amp", type=float, default=1.0)
     ap.add_argument("--max-sec", type=float, default=500.0)
+    ap.add_argument("--nx", type=int, default=400)
+    ap.add_argument("--ny", type=int, default=240)
+    ap.add_argument("--cyl-x", type=float, default=80.0)
+    ap.add_argument("--cyl-y", type=float, default=120.0)
     a = ap.parse_args()
-    run(a.case, a.steps, a.avg_last, a.resume, a.amp, a.max_sec)
+    run(a.case, a.steps, a.avg_last, a.resume, a.amp, a.max_sec, a.nx, a.ny, a.cyl_x, a.cyl_y)

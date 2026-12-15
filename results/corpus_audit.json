@@ -1,0 +1,418 @@
+{
+ "corpus_aero_papers": 45,
+ "afc_papers": 15,
+ "afc_report_any_power": 15,
+ "afc_report_net_balance": 6,
+ "afc_aero_definition": 15,
+ "afc_elec_definition": 8,
+ "rows": [
+  {
+   "id": "2612.20283",
+   "title": "Invalid comparisons and unrealizable controllers in the HydroGym platf",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": true
+  },
+  {
+   "id": "2612.04132",
+   "title": "Optimal tacking maneuvers of sail membranes",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2611.41043",
+   "title": "Rarefied Aerodynamics of Complex Satellites: A Unified Gas-Kinetic and",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": true
+  },
+  {
+   "id": "2611.28923",
+   "title": "An Implicit Discrete Adjoint Unified Gas-Kinetic Scheme for Sensitivit",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  },
+  {
+   "id": "2611.13399",
+   "title": "Lift-element-based dynamic network of vortex gust-airfoil interactions",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2610.40426",
+   "title": "Aerodynamic Shape Optimization of unsteady flapping wings",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2610.29867",
+   "title": "Swarmlet: a GPU-resident reformulated vortex particle method for coupl",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2610.23298",
+   "title": "How the elastic axis folds the transonic flutter boundary: shock energ",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2610.05762",
+   "title": "Studying oscillation death in two-dimensional cylinder-airfoil interac",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2609.31765",
+   "title": "HGPTrans: Hierarchical Graph-Pooling Transolver for Automotive Aerodyn",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2609.21590",
+   "title": "Periodic Neural Mapping for Unsteady Rotor-Blade Pressure and Aeroelas",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  },
+  {
+   "id": "2609.16066",
+   "title": "A panoramic aerodynamic performance prediction method for turbomachine",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": true
+  },
+  {
+   "id": "2609.10165",
+   "title": "Stable, Compact, and Direct Ghost-Cell Reconstruction: A Non-Iterative",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2609.05839",
+   "title": "Unsteady Thin-Airfoil Theory Revisited: An Approximate Analytical Solu",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2608.27863",
+   "title": "A Massively Parallel Hybridizable Discontinuous Galerkin Solver for Di",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": true
+  },
+  {
+   "id": "2609.05464",
+   "title": "Compositional Aeroelastic Operators for Morphing Flexible Multibody Ai",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  },
+  {
+   "id": "2608.04400",
+   "title": "Surrogate-Newton coupling enables fast and reliable steady CFD for out",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  },
+  {
+   "id": "2607.25863",
+   "title": "A Two-Regime Statistical Framework for Wind-Power Distributions: From ",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  },
+  {
+   "id": "2607.13866",
+   "title": "Evaluation of State-of-the-Art Deep Learning Architectures for Aerodyn",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2607.00199",
+   "title": "A High-Order Arbitrary Lagrangian-Eulerian Discontinuous Galerkin Meth",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2606.14342",
+   "title": "Flow behind the Imperial Front Wing: comparison of results from volume",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2606.00645",
+   "title": "Surrogate-Based Aerodynamic Shape Optimization in Multiscale Flows via",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": true
+  },
+  {
+   "id": "2605.25096",
+   "title": "Fractal-based variable drag model for porous-media tree representation",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2605.12304",
+   "title": "Realizability-Constrained Machine Learning for Turbulence Closures in ",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2604.26481",
+   "title": "A Provably Robust Multi-Jet Framework applied to Active Flow Control o",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  },
+  {
+   "id": "2604.16633",
+   "title": "The inviscid Euler limit as a critical boundary for moment-based aerod",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": true
+  },
+  {
+   "id": "2604.09434",
+   "title": "Physics-guided surrogate learning enables zero-shot control of turbule",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": true
+  },
+  {
+   "id": "2603.28797",
+   "title": "Large-Eddy Simulation and Performance Analysis of a Continuous-Turbine",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": true
+  },
+  {
+   "id": "2603.14434",
+   "title": "A minimal model of pump foil dynamics",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2603.08746",
+   "title": "Kinematics of Single-Winged Spinning Seeds: A Study on Mahogany and Bu",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2612.16643",
+   "title": "Influence of polymers on coherent vortices in 2d turbulence",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2611.31789",
+   "title": "Three-Dimensional Wake Reconstruction and Cross-Scale Transfer for Flo",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  },
+  {
+   "id": "2610.39780",
+   "title": "Optimization of curved vortex generator geometry for enhanced thermal ",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2610.18663",
+   "title": "Some generalizations of the tornado model",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2608.24435",
+   "title": "Feedback control of vortex shedding using data-driven modelling",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": true
+  },
+  {
+   "id": "2607.13496",
+   "title": "Turbulent boundary layers altered by passively rotating discs",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": true
+  },
+  {
+   "id": "2606.30484",
+   "title": "Offline accuracy is not enough: closed-loop instability and stabilisat",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  },
+  {
+   "id": "2606.06227",
+   "title": "Reward hacking in physical reinforcement learning revealed by turbulen",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": true
+  },
+  {
+   "id": "2605.10737",
+   "title": "Cross-correlating blade--wake dynamics for a model wind turbine",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  },
+  {
+   "id": "2604.13615",
+   "title": "Nonlinear scalings emerge in a linear regime: an observation in electr",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  },
+  {
+   "id": "2603.02779",
+   "title": "Improved Stability-Based Transition Transport Model for Airships Incor",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2601.17801",
+   "title": "Quantum reinforcement learning-based active flow control",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2601.06955",
+   "title": "Identifying skin-friction generation structures in turbulent channel f",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": false,
+   "net_balance": false
+  },
+  {
+   "id": "2512.03613",
+   "title": "Drag reduction via separation control using plasma actuators on a truc",
+   "is_afc": true,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": true
+  },
+  {
+   "id": "2510.24922",
+   "title": "Body-Free Simulation of Three-Dimensional Turbulent Cylinder Wakes",
+   "is_afc": false,
+   "reports_power": true,
+   "aero_power": true,
+   "elec_power": true,
+   "net_balance": false
+  }
+ ],
+ "pct_afc_report_power": 100.0,
+ "pct_afc_net_balance": 40.0,
+ "pct_mixed_definitions": 46.7
+}
