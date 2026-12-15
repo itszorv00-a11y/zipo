@@ -1,9 +1,9 @@
 % The Thermodynamic Cost of Active Flow Control
 % Compile: pdflatex main.tex (x2 for references)
 % Class: standard article — compiles on any TeX distribution (Overleaf-ready)
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,letterpaper,twocolumn]{article}
 
-\usepackage[margin=2.5cm]{geometry}
+\usepackage[margin=2.1cm,columnsep=0.55cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{bm}
 \usepackage{graphicx}
@@ -24,6 +24,9 @@
 \date{Preprint v1.0 --- \today}
 
 \begin{document}
+\makeatletter
+\twocolumn[
+\begin{@twocolumnfalse}
 \maketitle
 
 \begin{abstract}
@@ -32,6 +35,10 @@ Active flow control (AFC) studies routinely report drag reduction, but only spor
 \vspace{2mm}
 \noindent\textbf{Keywords:} active flow control; drag reduction; entropy production; thermodynamic efficiency; opposition control; lattice Boltzmann method; cylinder wake.
 \end{abstract}
+\vspace{1.8em}
+\end{@twocolumnfalse}
+]
+\makeatother
 
 \section{Introduction}\label{sec:intro}
 
@@ -59,7 +66,7 @@ We assembled a corpus of 100 recent arXiv papers: 55 in thermodynamics/statistic
 From the 45 aerodynamics papers, 15 qualify as active-flow-control studies (the remainder are passive control, geometry optimization, or surrogate modeling). For each qualifying paper we recorded: (a) whether actuator/input power is reported at all; (b) which definition is used (aerodynamic jet power $\oint p\,\mathbf{u}\cdot\mathbf{n}\,\mathrm{d}A$ plus kinetic flux, or electrical input); (c) whether any \emph{net} balance (saved vs.\ spent) is presented.
 
 \subsection{Findings}
-\begin{table}[h]
+\begin{table*}[t]
 \centering
 \caption{Power-accounting practice across the 15 qualifying AFC papers (keyword-level audit; \texttt{results/corpus\_audit.json}).}
 \begin{tabular}{lc}
@@ -72,11 +79,11 @@ Mixes aerodynamic and electrical power definitions & \textbf{$\sim$47\%} \\
 Reports drag (or lift) benefit only & $\sim$47\% \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.72\textwidth]{../results/audit_bars.png}
+\includegraphics[width=\columnwidth]{../results/audit_bars.png}
 \caption{Power-accounting practice across the 15 qualifying AFC papers. Reporting is sporadic and definitionally inconsistent: fewer than half present any net balance, and aerodynamic versus electrical power definitions are used interchangeably.}
 \label{fig:audit}
 \end{figure}
@@ -87,12 +94,12 @@ Reports drag (or lift) benefit only & $\sim$47\% \\
 
 \subsection{Definition}
 Per unit span, for incompressible isothermal flow, the \emph{thermodynamic efficiency} of a controller is the net power it returns to the system:
-\begin{equation}
-\boxed{\;\eta_{\mathrm{th}} = P_{\mathrm{saved}} - P_{\mathrm{act}} - T\dot{S}_{\mathrm{extra}} - P_{\mathrm{sense}}\;}
-\qquad
-\mathrm{NPSR} = \frac{\eta_{\mathrm{th}}}{\max(P_{\mathrm{saved}},\varepsilon)},
+\begin{align}
+\eta_{\mathrm{th}} &= P_{\mathrm{saved}} - P_{\mathrm{act}} \nonumber\\
+&\quad - T\dot{S}_{\mathrm{extra}} - P_{\mathrm{sense}}, \nonumber\\
+\mathrm{NPSR} &= \frac{\eta_{\mathrm{th}}}{\max(P_{\mathrm{saved}},\varepsilon)},
 \label{eq:eta}
-\end{equation}
+\end{align}
 with
 \begin{align}
 P_{\mathrm{saved}} &= \Delta C_D \cdot \tfrac{1}{2}\rho \U^3 D, \\
@@ -126,9 +133,10 @@ which guarantees $\sum_k \mathbf{c}_k\,\Delta f_k = \mathbf{F}$ per cell per ste
 
 \paragraph{Cylinder (flow-level).} Our geometry gives:
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering
 \caption{Cylinder validation. Absolute $C_D$ carries a geometry offset, quantified by the $4.2\%$-blockage run; every cross-controller comparison in \S\ref{sec:results} shares one geometry, so the offsets cancel in all reported $\Delta$-quantities.}
+\footnotesize
 \begin{tabular}{lccc}
 \toprule
  & This work (8.3\% blockage) & Unconfined 2D reference & 4.2\% blockage run \\
@@ -138,13 +146,13 @@ $C_L^{\mathrm{rms}}$ & $0.284$ & $0.25$ -- $0.33$ & $0.301$ \\
 $St$ & $0.180$ (FFT-confirmed) & $0.165$ -- $0.17$ & $0.170$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 $C_L^{\mathrm{rms}}$ and $St$ fall inside the reference range. The $C_D$ offset is a geometry effect: halving the blockage ratio ($D/H$, from $8.3\%$ to $4.2\%$, with the inlet moved from $4D$ to $10D$ upstream) removes ${\sim}55\%$ of the offset and brings $St$ within $3\%$ of the unconfined value.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\textwidth]{../results/cd_validation.png}
+\includegraphics[width=\columnwidth]{../results/cd_validation.png}
 \caption{Domain-independence validation: running-mean $C_D$ for the standard domain (8.3\% blockage) and the wide domain (4.2\% blockage). Dotted lines mark the averaging-window means; the ${\sim}0.12$ offset is the documented blockage effect.}
 \label{fig:validation}
 \end{figure}
@@ -163,10 +171,10 @@ An RL environment (Gym-style, \texttt{src/rl.py}) and a PPO training pipeline (\
 \subsection{Main table}
 All quantities are lattice units per span; statistics over the last $30{,}000$ of $60{,}000$ steps (sampled every 10 steps; dissipation every 200 steps). $\Delta C_D = C_{D,\mathrm{base}} - C_{D,\mathrm{ctrl}}$ (positive = drag reduction).
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering
 \caption{Main results. $\etht$ is computed per unit span in lattice power units; $c_p$ is the sensing/computation allowance.}
-\small
+\footnotesize
 \begin{tabular}{lcccccccccc}
 \toprule
 Controller & $C_D\pm\sigma$ & $C_L^{\mathrm{rms}}$ & $St$ & $\Delta C_D$ & $P_{\mathrm{saved}}$ & $P_{\mathrm{act}}$ & $T\dot{S}_{\mathrm{extra}}$ & $\etht$ ($c{=}0$) & $\etht$ ($c{=}10^{-2}$) \\
@@ -178,14 +186,14 @@ periodic ($St$) & $1.564\pm.012$ & $0.280$ & $0.180$ & $-0.0027$ & $2.7$e$-5$ & 
 opposition & $1.483\pm.016$ & $0.171$ & $0.167$ & $\bm{+0.0841}$ & $8.41$e$-4$ & $-3.6$e$-6$ & $\bm{-1.71}$e$-4$ & $\bm{+1.02}$e$-3$ & $+1.6$e$-5$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{../results/eta_budget.png}
+\includegraphics[width=0.78\textwidth]{../results/eta_budget.png}
 \caption{Thermodynamic budget of each controller: drag power saved, actuator power plus dissipation change, and the resulting \etht{}. Only opposition control clears zero.}
 \label{fig:budget}
-\end{figure}
+\end{figure*}
 
 \subsection{Finding 1: $\Delta C_D$ is nearly blind here; \etht{} is not}\label{sec:finding1}
 All three open-loop controllers \emph{increase} drag slightly ($\Delta C_D < 0$, $|\Delta C_D| \leq 0.17\%$). Under the conventional metric these are ``negligible perturbations'' --- publishable as neutral results, indistinguishable from zero within their error bars. \etht{} shows that each is strictly wasteful:
@@ -198,7 +206,7 @@ Under $\Delta C_D$ these controllers look harmless; under \etht{} they are engin
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\textwidth]{../results/drag_power_scatter.png}
+\includegraphics[width=\columnwidth]{../results/drag_power_scatter.png}
 \caption{The audit's central finding in one plot: every controller's position on the drag-reduction axis versus the actuator power it consumes (normalized by the baseline drag power). The open-loop controllers spend tens of times their drag effect for a drag \emph{increase}; opposition control alone sits at zero actuator cost with a $5.4\%$ saving.}
 \label{fig:scatter}
 \end{figure}
@@ -211,24 +219,24 @@ Opposition control achieves $\Delta C_D = +0.0841$ ($5.4\%$), $C_L^{\mathrm{rms}
 \end{enumerate}
 The total net benefit ($+1.02\times10^{-3}$) exceeds the $\Delta C_D$-implied saving ($8.41\times10^{-4}$) by ${\sim}21\%$. A reader of the conventional metric sees ``$5.4\%$''; the thermodynamic accounting shows the true return on the control investment is larger still --- and identifies \emph{why}: feedback that suppresses vortex shedding does not fight the flow, it reduces the entropy the flow produces.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{../results/vorticity_snapshots.png}
+\includegraphics[width=0.78\textwidth]{../results/vorticity_snapshots.png}
 \caption{Instantaneous spanwise vorticity at the end of the averaging window (uncontrolled top, opposition control bottom). Opposition control visibly suppresses and weakens the shed vortices downstream, the direct mechanism behind the $40\%$ $C_L^{\mathrm{rms}}$ reduction and the $5.0\%$ dissipation credit.}
 \label{fig:vorticity}
-\end{figure}
+\end{figure*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.49\textwidth]{../results/cl_series.png}\hfill
-\includegraphics[width=0.49\textwidth]{../results/cl_psd.png}
+\includegraphics[width=0.48\textwidth]{../results/cl_series.png}\hfill
+\includegraphics[width=0.48\textwidth]{../results/cl_psd.png}
 \caption{Left: lift-coefficient time series (final ${\sim}30{,}000$ steps); opposition control's fluctuation amplitude is visibly reduced. Right: power spectral density of $C_L$; opposition control shifts the shedding peak from $St = 0.180$ to $0.167$ and lowers its energy, the classic wake-stabilization signature.}
 \label{fig:clpsd}
-\end{figure}
+\end{figure*}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.75\textwidth]{../results/ranking_flip.png}
+\includegraphics[width=\columnwidth]{../results/ranking_flip.png}
 \caption{Ranking of controllers under the old metric ($\Delta C_D$) versus \etht{} (sensing allowance swept). The open-loop controllers cluster harmlessly near zero under $\Delta C_D$ but are strictly negative under \etht{}.}
 \label{fig:flip}
 \end{figure}
@@ -239,12 +247,13 @@ The sensing/computation allowance $P_{\mathrm{sense}} = c_p f_{\mathrm{ctrl}}$ i
 \begin{table}[h]
 \centering
 \caption{Sign of \etht{} versus the sensing allowance $c_p$.}
+\footnotesize
 \begin{tabular}{lcc}
 \toprule
 $c_p$ & $\etht$ (opposition) & $\etht$ (all open-loop) \\
 \midrule
 $0$ & $+1.02\times10^{-3}$ & negative \\
-$10^{-2}$ & $\bm{+1.6\times10^{-5}}$ (break-even near here) & negative \\
+$10^{-2}$ & $\bm{+1.6\times10^{-5}}$\ (break-even) & negative \\
 $>10^{-2}$ & negative & negative \\
 \bottomrule
 \end{tabular}
@@ -254,7 +263,7 @@ Opposition control survives any actuator-efficiency penalty (its $P_{\mathrm{act
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\textwidth]{../results/eta_vs_sensing.png}
+\includegraphics[width=\columnwidth]{../results/eta_vs_sensing.png}
 \caption{\etht{} as a function of the sensing/computation allowance $c_p$ (log scale). Dotted vertical lines mark each controller's break-even: opposition control tolerates $c_p$ up to ${\sim}10^{-2}$, while every open-loop controller is negative at any $c_p$.}
 \label{fig:sensing}
 \end{figure}
@@ -262,12 +271,12 @@ Opposition control survives any actuator-efficiency penalty (its $P_{\mathrm{act
 \subsection{Finding 4: \etht{} has an interior optimum in amplitude}
 $P_{\mathrm{act}}$ scales linearly with actuator amplitude; $P_{\mathrm{saved}}$ does not (here it \emph{reverses sign} between $F_0/4$ and $F_0$). Consequently \etht{} is a nonlinear function of amplitude with an interior optimum --- which the steady-blowing pair brackets from above: $F_0/4$ is the least-bad open-loop choice ($\etht = -3.37\times10^{-4}$), and both straddle the point where the drag response saturates and reverses. Locating such optima \emph{requires} the metric; a $\Delta C_D$-only study cannot even define what is being optimized (Fig.~\ref{fig:budget}).
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{../results/cd_series.png}
+\includegraphics[width=0.78\textwidth]{../results/cd_series.png}
 \caption{Drag-coefficient time series for all five cases (sampled every 10 steps). The baseline and open-loop cases track each other closely; opposition control settles visibly lower with reduced fluctuation amplitude.}
 \label{fig:cdseries}
-\end{figure}
+\end{figure*}
 
 \subsection{Statistical robustness}
 Each $C_D$ mean is computed over ${\sim}3{,}000$ samples spanning $\approx 26$ shedding periods; standard deviations are quoted in the table. The ranking of \etht{} across controllers is unchanged when the dissipation term is computed over either half of the averaging window, and when $c_p$ is swept over $[0, 10^{-1}]$. The sign of \etht{} for every controller is therefore robust to all accounting choices we can vary.
@@ -331,16 +340,22 @@ Given a physical cylinder diameter $D_{\mathrm{SI}}$ and free-stream velocity $U
 Keyword lists, per-paper rows, and the inclusion criteria for ``qualifying AFC paper'' are in \texttt{results/corpus\_audit.json} and \texttt{src/audit.py}. The audit is keyword-level; a full manual audit of the 15 qualifying papers is flagged as future work in \S\ref{sec:audit}.
 
 \section{Reproducibility}\label{app:repro}
+\begin{footnotesize}
 \begin{verbatim}
 pip install -r requirements.txt
-python3 experiments/run_case.py baseline   --steps 60000 --avg-last 30000 --resume
-python3 experiments/run_case.py steady     --steps 60000 --avg-last 30000 --resume
-python3 experiments/run_case.py steady_lo  --steps 60000 --avg-last 30000 --amp 0.25 --resume
-python3 experiments/run_case.py periodic   --steps 60000 --avg-last 30000 --resume
-python3 experiments/run_case.py opposition --steps 60000 --avg-last 30000 --resume
-python3 src/thermo.py    # reproduces every table in Section 5
-python3 src/audit.py     # reproduces Section 2 (requires the paper-text corpus)
-\end{verbatim}
+python3 experiments/run_case.py baseline \
+    --steps 60000 --avg-last 30000 --resume
+python3 experiments/run_case.py steady \
+    --steps 60000 --avg-last 30000 --resume
+python3 experiments/run_case.py steady_lo \
+    --steps 60000 --amp 0.25 --resume
+python3 experiments/run_case.py periodic \
+    --steps 60000 --avg-last 30000 --resume
+python3 experiments/run_case.py opposition \
+    --steps 60000 --avg-last 30000 --resume
+python3 src/thermo.py  # every table in Sec. 5
+python3 src/audit.py   # Section 2 audit
+\end{verbatim}\end{footnotesize}
 Each case runs in ${\sim}30$ min on one CPU core (5 cores $\to$ all 5 cases concurrently in ${\sim}30$ min). Checkpointing makes every run interruptible; \texttt{-{}-resume} continues exactly where it stopped.
 
 \end{document}
