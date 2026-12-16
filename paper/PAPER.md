@@ -284,3 +284,7 @@ python3 src/audit.py     # reproduces §2 (requires the paper-text corpus)
 ```
 
 Each case runs in ~30 min on one CPU core (5 cores → all 5 cases concurrently in ~30 min). Checkpointing makes every run interruptible; `--resume` continues exactly where it stopped.
+
+## Preliminary RL result (proof of concept)
+
+A PPO agent (stable-baselines3, 2e5 timesteps, MLP policy) trained on the reduced testbed (240x140, D=14) attains, in a held-out evaluation episode: eta_proxy 1.81e-2 vs 2.64e-3 for the uncontrolled baseline (6.9x higher), mean actuator power 1.6e-5, cumulative reward 174.9 vs 170.6. Episodes span only two shedding periods from uniform initial conditions, so natural shedding does not develop (C_L^rms ~ 0 uncontrolled) and the comparison is restricted to the drag/actuator-power channel. Directionally promising, not conclusive; it demonstrates the released environment, metric, and training loop close end-to-end.

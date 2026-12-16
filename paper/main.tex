@@ -278,6 +278,9 @@ $P_{\mathrm{act}}$ scales linearly with actuator amplitude; $P_{\mathrm{saved}}$
 \label{fig:cdseries}
 \end{figure*}
 
+\subsection{Preliminary RL result}
+As a proof of concept for the released pipeline (\texttt{src/rl.py}, \texttt{colab/}), a PPO agent (stable-baselines3, $2\times10^{5}$ timesteps, MLP policy) was trained on the reduced testbed ($240\times140$, $D=14$). In a held-out evaluation episode the trained policy attains a $6.9\times$ higher $\eta_{\mathrm{proxy}}$ than the uncontrolled baseline ($1.81\times10^{-2}$ vs.\ $2.64\times10^{-3}$), with a mean actuator power of only $1.6\times10^{-5}$ and a higher cumulative reward ($174.9$ vs.\ $170.6$). We emphasize the limits of this comparison: episodes span only two shedding periods from a uniform initial condition, so natural shedding does not develop within an episode ($C_L^{\mathrm{rms}}\approx0$ uncontrolled) and the comparison is restricted to the drag/actuator-power channel. The result is therefore \emph{directionally promising but not conclusive}: it demonstrates that the released environment, metric, and training loop close end-to-end, and that the thermodynamic accounting extends unchanged to learned controllers.
+
 \subsection{Statistical robustness}
 Each $C_D$ mean is computed over ${\sim}3{,}000$ samples spanning $\approx 26$ shedding periods; standard deviations are quoted in the table. The ranking of \etht{} across controllers is unchanged when the dissipation term is computed over either half of the averaging window, and when $c_p$ is swept over $[0, 10^{-1}]$. The sign of \etht{} for every controller is therefore robust to all accounting choices we can vary.
 
