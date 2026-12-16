@@ -1,0 +1,7 @@
+[opposition_fine] step 8000/50000  cd~1.337  (396s)
+[opposition_fine] step 16000/50000  cd~1.490  (793s)
+[opposition_fine] step 24000/50000  cd~1.555  (1189s)
+[opposition_fine] step 32000/50000  cd~1.551  (1585s)
+[opposition_fine] step 40000/50000  cd~1.554  (1959s)
+[opposition_fine] step 48000/50000  cd~1.562  (2335s)
+[opposition_fine] DONE: Cd=1.5639+-0.0100  Cl_rms=0.2414  St=0.1819  P_act=1.511e-05  Phi=0.00511

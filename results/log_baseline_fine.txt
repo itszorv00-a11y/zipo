@@ -1,0 +1,7 @@
+[baseline_fine] step 8000/50000  cd~1.337  (258s)
+[baseline_fine] step 16000/50000  cd~1.495  (515s)
+[baseline_fine] step 24000/50000  cd~1.572  (774s)
+[baseline_fine] step 32000/50000  cd~1.579  (1032s)
+[baseline_fine] step 40000/50000  cd~1.588  (1290s)
+[baseline_fine] step 48000/50000  cd~1.579  (1549s)
+[baseline_fine] DONE: Cd=1.5803+-0.0050  Cl_rms=0.3015  St=0.1749  P_act=0.000e+00  Phi=0.00515

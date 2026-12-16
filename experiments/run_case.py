@@ -15,9 +15,9 @@ CKPT = os.path.join(RESULTS, "ckpt_{case}.npz")
 
 
 def run(case: str, total_steps: int, avg_last: int, resume: bool, amp: float = 1.0, max_sec: float = 500.0,
-        nx: int = 400, ny: int = 240, cyl_x: float = 80.0, cyl_y: float = 120.0):
+        nx: int = 400, ny: int = 240, cyl_x: float = 80.0, cyl_y: float = 120.0, D: float = 20.0):
     os.makedirs(RESULTS, exist_ok=True)
-    sim = LBM(nx=nx, ny=ny, cyl_x=cyl_x, cyl_y=cyl_y)
+    sim = LBM(nx=nx, ny=ny, D=D, cyl_x=cyl_x, cyl_y=cyl_y)
     ctrl = make_controller(case, sim, amp=amp) if case.startswith("steady") else make_controller(case, sim)
     step = 0
     series = {k: [] for k in ("step", "cd", "cl", "p_act", "phi")}
@@ -97,5 +97,6 @@ if __name__ == "__main__":
     ap.add_argument("--ny", type=int, default=240)
     ap.add_argument("--cyl-x", type=float, default=80.0)
     ap.add_argument("--cyl-y", type=float, default=120.0)
+    ap.add_argument("--d", type=float, default=20.0)
     a = ap.parse_args()
-    run(a.case, a.steps, a.avg_last, a.resume, a.amp, a.max_sec, a.nx, a.ny, a.cyl_x, a.cyl_y)
+    run(a.case, a.steps, a.avg_last, a.resume, a.amp, a.max_sec, a.nx, a.ny, a.cyl_x, a.cyl_y, a.d)

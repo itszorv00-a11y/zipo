@@ -73,7 +73,10 @@ class OppositionControl(BaseController):
 
 
 def make_controller(name: str, sim: LBM, **kw) -> BaseController:
-    base = "baseline" if name.startswith("baseline") else ("steady" if name.startswith("steady") else name)
+    base = ("baseline" if name.startswith("baseline") else
+            "steady" if name.startswith("steady") else
+            "periodic" if name.startswith("periodic") else
+            "opposition" if name.startswith("opposition") else name)
     table = {"baseline": BaseController, "steady": SteadyBlowing,
              "periodic": PeriodicForcing, "opposition": OppositionControl}
     if base not in table:
