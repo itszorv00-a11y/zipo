@@ -100,7 +100,7 @@ So the refined-grid net-positive verdict is **statistically established, not mer
 - **Corrected audit:** `results/corpus_audit_corrected.json` (+ `src/make_corrected_audit.py`)
 - **Uncertainty record:** `results/pnet_uncertainty.json`
 - **Time series (both grids):** `results/*_series.npz`
-- **Full archive:** `afc-thermo.zip` (also the repository root at https://github.com/itszorv00-a11y/zipo)
+- **Full archive:** `afc-thermo.zip` (also the repository root at https://github.com/MD-Mushfiqur123/afc-thermo)
 
 ---
 

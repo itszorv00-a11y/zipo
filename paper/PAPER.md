@@ -1,6 +1,6 @@
 # The Thermodynamic Cost of Active Flow Control: Entropy Production as a Diagnostic for Net Energy Benefit
 
-**Authors:** Md Mushfiqur Rahim (ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X)) — Code & data: https://github.com/itszorv00-a11y/zipo — Correspondence: 20mahin2020@gmail.com
+**Authors:** Md Mushfiqur Rahim (ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X)) — Code & data: https://github.com/MD-Mushfiqur123/afc-thermo — Correspondence: 20mahin2020@gmail.com
 **Status:** Preprint draft v1.0 — all numbers below are from the completed simulations in this repository (`results/`, 100% reproducible via `experiments/run_case.py`).
 **Suggested journal ladder:** Phys. Rev. Fluids → Phys. Rev. E → JFM Rapids (short version) → Sci. Rep.
 

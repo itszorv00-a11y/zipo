@@ -3,6 +3,8 @@
 **The Thermodynamic Cost of Active Flow Control: Entropy Production as a Diagnostic for Net Energy Benefit** — a complete research pipeline:
 D2Q9 LBM solver + 4 controllers + the **P_net** (net thermodynamic power) metric + a corpus audit + a Colab RL pipeline.
 
+**Code & data:** https://github.com/MD-Mushfiqur123/afc-thermo
+
 ## ⚡ Quick start (your PC, CPU)
 ```bash
 pip install -r requirements.txt
