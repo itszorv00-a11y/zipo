@@ -1,6 +1,6 @@
 # The Thermodynamic Cost of Active Flow Control: Entropy Production as a Unified Metric for Net Energy Benefit
 
-**Authors:** Md Mushfiqur Rahim (ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X)) — Code & data: https://github.com/MD-Mushfiqur123 — Correspondence: 20mahin2020@gmail.com
+**Authors:** Md Mushfiqur Rahim (ORCID: [0009-0003-1021-685X](https://orcid.org/0009-0003-1021-685X)) — Code & data: https://github.com/itszorv00-a11y/zipo — Correspondence: 20mahin2020@gmail.com
 **Status:** Preprint draft v1.0 — all numbers below are from the completed simulations in this repository (`results/`, 100% reproducible via `experiments/run_case.py`).
 **Suggested journal ladder:** Phys. Rev. Fluids → Phys. Rev. E → JFM Rapids (short version) → Sci. Rep.
 
@@ -96,7 +96,7 @@ Every conversion used in this paper is checked three times and annotated in `src
 
 ### 3.3 What the metric deliberately includes and excludes
 
-P_net charges the controller with *everything inside the fluid boundary of the accounting volume*: actuator work injected as force·velocity, netted against the drag-power channel. The dissipation change is measured but kept outside the ledger (diagnostic only; §3.1). It excludes (and we state this explicitly): the electrical-to-mechanical efficiency of real actuators (multiply P_act by 1/η_elec − 1 to include it — this only makes negative controllers worse and positive ones harder), the mass-flow cost of zero-net-mass vs. mass-injecting actuators, and structural weight. The sensing term P_sense is left as an explicit, swept allowance c_p rather than pretending it is zero or infinite.
+P_net charges the controller with *everything inside the fluid boundary of the accounting volume*: actuator work injected as force·velocity, netted against the drag-power channel. One important caveat on the actuator-work term: ∫f·u measures the rate of work done **on the existing flow** at the actuation sites. In the near wake, where opposition control's jets act, the local velocity is close to zero, so the mean ∫f·u can be near zero even though forming a force-carrying jet in nearly quiescent fluid has a real energetic cost that this term does not capture. This is precisely why we (i) keep the dissipation change as an uncredited diagnostic rather than a gain, (ii) charge an explicit sensing/actuation allowance c_p that can be swept to conservative values, and (iii) attach a conditional efficiency floor (≈ 0.4%) as a worst-case surcharge rather than treating P_act ≈ 0 as a free lunch. The dissipation change is measured but kept outside the ledger (diagnostic only; §3.1). The metric also excludes (and we state this explicitly): the electrical-to-mechanical efficiency of real actuators (multiply P_act by 1/η_elec − 1 to include it — this only makes negative controllers worse and positive ones harder), the mass-flow cost of zero-net-mass vs. mass-injecting actuators, and structural weight. The sensing term P_sense is left as an explicit, swept allowance c_p rather than pretending it is zero or infinite.
 
 ---
 
@@ -108,26 +108,28 @@ We use a D2Q9 lattice-Boltzmann solver (BGK collision, Guo-compatible forcing) w
 
 Actuator forces are applied by *exact momentum injection*: after streaming, f_k += w_k·3(c_k·F) at fluid cells, which guarantees Σ_k c_k Δf_k = F per cell per step, independent of τ. This removes a classic source of calibrated-force ambiguity (we found during development that a velocity-shift-plus-source scheme over-delivered momentum by ~1.7× in a channel test; the injection scheme eliminates the ambiguity entirely, and all P_act values below are computed from the exact injected momentum).
 
+**Dissipation measurement.** The dissipation diagnostic Φ = ∫ 2μ S:S dV is computed with Cartesian central differences on the lattice; solid-node velocities are exactly zero, so faces at the staircased cylinder boundary contribute wall shear rather than being skipped, and a released masked variant (excluding solid-adjacent faces) is available as a bulk-wake cross-check. Because ΔΦ is a diagnostic that is never credited in P_net, this discretization choice does not affect the net-power results. As an energy-balance sanity check, Φ amounts to ~22% of the drag power U·F_D in the baseline: the remainder leaves as kinetic-energy flux through the outflow and as unsteady wake storage, the expected partition for a bluff-body wake.
+
 ### 4.2 Validation
 
 **Channel test (solver-level).** Poiseuille flow driven by a body force in the same halfway-BB code path reproduces the exact parabolic profile to within 0.2% at all sampled stations, and the momentum-exchange wall shear matches G·H/2 to within 0.01% (ratio 1.0001 at convergence). This validates both the boundary condition and the force-extraction path independently of the cylinder geometry.
 
 **Cylinder (flow-level).** Our geometry gives:
 
-| Quantity | This work (8.3% blockage) | Unconfined 2D reference | 4.2% blockage run |
+| Quantity | This work (8.3% blockage) | Schäfer–Turek confined-channel benchmark (H/D ≈ 4) | 4.2% blockage run |
 |---|---|---|---|
 | Cd | 1.567 ± 0.009 | 1.33 – 1.40 | 1.447 ± 0.019 |
 | Cl_rms | 0.284 | 0.25 – 0.33 | 0.301 |
 | St | 0.180 (FFT-confirmed) | 0.165 – 0.17 | 0.170 |
 
-Cl_rms and St fall inside the reference range. The Cd offset is a geometry effect: halving the blockage ratio (D/H, from 8.3% to 4.2%, with the inlet moved from 4D to 10D upstream) removes ~55% of the offset and brings St within 3% of the unconfined value. **Every cross-controller comparison in §5 shares one geometry, so these offsets cancel exactly in all reported Δ-quantities.** Absolute Cd values should be quoted with the blockage ratio attached.
+Cl_rms and St fall inside the reference range. The Cd offset is a geometry effect: halving the blockage ratio (D/H, from 8.3% to 4.2%, with the inlet moved from 4D to 10D upstream) removes ~55% of the offset and brings St within 3% of the unconfined value. We note two caveats. First, the reference values come from the Schäfer–Turek confined-channel benchmark (H/D ≈ 4), not from unconfined experiments, so the comparison is benchmark-to-configuration, not validation against unconfined flow. Second, on the refined grid (§5.7) the baseline Cd moves further away (1.580), consistent with the first-order bounce-back confound discussed there; we therefore claim consistency with a known benchmark under a shared geometry, not absolute-accuracy validation. **Every cross-controller comparison in §5 shares one geometry, so these offsets cancel exactly in all reported Δ-quantities.** Absolute Cd values should be quoted with the blockage ratio attached.
 
 ### 4.3 Controllers
 
 1. **Baseline** — no actuation.
 2. **Steady blowing (F0 = 2×10⁻⁴)** — two base-blowing disks upstream of the cylinder shoulders; also run at quarter amplitude (F0/4).
 3. **Periodic forcing** — amplitude-modulated blowing locked to the shedding period (T_shed ≈ 1155 ts, i.e. St = 0.180).
-4. **Opposition feedback** — two transverse base jets just downstream of the cylinder, driven by the sensed transverse velocity with gain K = 5×10⁻⁴ (the classical opposition-control architecture of Roussopoulos; Choi et al.; and the sensor-limited variant of corpus ref. 2606.30484).
+4. **Opposition feedback** — two transverse base jets just downstream of the cylinder, driven by the instantaneous lift coefficient C_L(t) with gain K = 5×10⁻⁴ (f_y = −K·C_L, split equally between the two jets): a single global sensor standing in for the local transverse-velocity sensing of the classical opposition-control architecture (Roussopoulos; Choi et al.; and the sensor-limited variant of corpus ref. 2606.30484). We state this plainly because it differs from the classical feedback law: the implemented controller is a lift-reaction jet pair, and the local wall/field sensing that *opposition control* strictly requires is replaced by one integrated measurement.
 
 An RL environment (Gym-style, `src/rl.py`) and a PPO training pipeline (`colab/`) are released for the policy-learning extension; the results in this paper use the three classical controllers plus baseline so that every number is deterministic and exactly reproducible on a laptop CPU (~30 min/case).
 

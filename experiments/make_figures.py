@@ -138,7 +138,7 @@ def fig_vorticity(res):
                        extent=[0, om.shape[1], 0, om.shape[0]], interpolation="bilinear")
         cyl = plt.Circle((80.0, 120.0), 10.0, color="k", zorder=5)
         ax.add_patch(cyl)
-        ax.set_title(f"{LABELS[case]}" + (r"  ($C_L^{rms}$ $-40\%$, $\Phi$ $-4.0\%$)"
+        ax.set_title(f"{LABELS[case]}" + (r"  ($C_L^{rms}$ $-40\%$)"
                                           if case == "opposition" else "  (uncontrolled)"),
                      fontsize=9, loc="left")
     axes[0].set_ylabel(r"$y$ (lattice)")
@@ -221,7 +221,7 @@ def fig_audit(res):
 def fig_validation(res):
     fig, ax = plt.subplots(figsize=(4.6, 3.0))
     for c, lab in [("baseline", "Baseline (4.2% blockage)"),
-                   ("baseline_wide", "Wide domain (2.1% blockage)")]:
+                   ("baseline_wide", "Wide domain (4.2% blockage)")]:
         s = load_series(res, c)
         t = t_lattice(s["step"])
         m = s["step"] >= 20000

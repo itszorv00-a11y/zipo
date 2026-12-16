@@ -1,7 +1,7 @@
 """D2Q9 Lattice-Boltzmann solver for 2D cylinder flow with actuation hooks.
 
 Lattice units throughout. Forces per unit span, per unit depth (2D).
-Guo forcing for actuator body forces; halfway bounce-back on the cylinder.
+Exact momentum injection for actuator body forces (Guo-style force balance, first-order implementation); halfway bounce-back on the cylinder.
 """
 from __future__ import annotations
 import numpy as np
@@ -114,14 +114,25 @@ class LBM:
         uy = (self.f[3] - self.f[4] + self.f[5] + self.f[6] - self.f[7] - self.f[8]) / rho
         return rho, ux, uy
 
-    def dissipation(self, mu_scale=1.0) -> float:
-        """Viscous dissipation integral Phi = int 2 mu S:S dV (per unit span)."""
+    def dissipation(self, mu_scale=1.0, masked=False) -> float:
+        """Viscous dissipation integral Phi = int 2 mu S:S dV (per unit span).
+
+        Cartesian central differences; solid-node velocities are zero, so
+        faces adjacent to the cylinder contribute wall shear over the
+        staircased boundary. masked=True excludes those faces (bulk-wake
+        diagnostic only); the two variants agree away from the body.
+        """
         _, ux, uy = self.fields()
         uxx, uxy = np.gradient(ux, axis=0), np.gradient(ux, axis=1)
         uyx, uyy = np.gradient(uy, axis=0), np.gradient(uy, axis=1)
         Sxx, Sxy, Syy = uxx, 0.5 * (uxy + uyx), uyy
         mu = self.nu / 3.0 * mu_scale   # rho=1, cs2=1/3
         phi = 2.0 * mu * (Sxx ** 2 + 2 * Sxy ** 2 + Syy ** 2)
+        if masked:
+            fl = self.fluid
+            interior = (fl & np.roll(fl, 1, 0) & np.roll(fl, -1, 0)
+                        & np.roll(fl, 1, 1) & np.roll(fl, -1, 1))
+            return float(phi[interior].sum())
         return float(phi[self.fluid].sum())
 
     def actuator_power(self) -> float:

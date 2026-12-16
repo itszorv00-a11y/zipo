@@ -18,7 +18,7 @@
 \title{\bfseries The Thermodynamic Cost of Active Flow Control:\\ Entropy Production as a Unified Metric for Net Energy Benefit}
 \author{Md Mushfiqur Rahim\\
 \small ORCID: \href{https://orcid.org/0009-0003-1021-685X}{0009-0003-1021-685X}\\
-\small Code \& data: \url{https://github.com/MD-Mushfiqur123}\\
+\small Code \& data: \url{https://github.com/itszorv00-a11y/zipo}\\
 \small Correspondence: \texttt{20mahin2020@gmail.com}\\
 }
 \date{Preprint v1.0 --- \today}
@@ -115,7 +115,7 @@ An earlier formulation of this metric also credited the controller with the chan
 All simulations are in lattice units ($\rho=1$). Given a chosen $\Delta x$ and $\Delta t$ ($U_{\mathrm{lattice}} = U_{\mathrm{SI}}\,\Delta t/\Delta x$), every lattice quantity converts unambiguously; the complete, tested conversion is implemented in \texttt{src/thermo.py} and summarized in Appendix~\ref{app:units}. The relative comparisons in \S\ref{sec:results} are unit-independent; only absolute SI values require choosing $\Delta x$, $\Delta t$.
 
 \subsection{What the metric deliberately includes and excludes}
-\etht{} charges the controller with \emph{everything inside the fluid boundary of the accounting volume}: actuator work injected as force$\cdot$velocity, netted against the drag-power channel. The dissipation change is measured but deliberately kept \emph{outside} the ledger (diagnostic only; see \S\ref{sec:metric}). \etht{} also excludes (and we state this explicitly): the electrical-to-mechanical efficiency of real actuators (multiply $P_{\mathrm{act}}$ by $1/\eta_{\mathrm{elec}} - 1$ to include it --- this only makes negative controllers worse and positive ones harder), the mass-flow cost of zero-net-mass vs.\ mass-injecting actuators, and structural weight. The sensing term $P_{\mathrm{sense}}$ is left as an explicit, swept allowance $c_p$ rather than pretending it is zero or infinite.
+\etht{} charges the controller with \emph{everything inside the fluid boundary of the accounting volume}: actuator work injected as force$\cdot$velocity, netted against the drag-power channel. One important caveat on the actuator-work term: $\int f\cdot u$ measures the rate of work done \emph{on the existing flow} at the actuation sites. In the near wake, where opposition control's jets act, the local velocity is close to zero, so the mean $\int f\cdot u$ can be near zero even though forming a force-carrying jet in nearly quiescent fluid has a real energetic cost that this term does not capture. This is precisely why we (i) keep the dissipation change as an uncredited diagnostic rather than a gain, (ii) charge an explicit sensing/actuation allowance $c_p$ that can be swept to conservative values, and (iii) attach a conditional efficiency floor ($\approx 0.4\%$) as a worst-case surcharge rather than treating $P_{\mathrm{act}} \approx 0$ as a free lunch. The dissipation change is measured but deliberately kept \emph{outside} the ledger (diagnostic only; see \S\ref{sec:metric}). \etht{} also excludes (and we state this explicitly): the electrical-to-mechanical efficiency of real actuators (multiply $P_{\mathrm{act}}$ by $1/\eta_{\mathrm{elec}} - 1$ to include it --- this only makes negative controllers worse and positive ones harder), the mass-flow cost of zero-net-mass vs.\ mass-injecting actuators, and structural weight. The sensing term $P_{\mathrm{sense}}$ is left as an explicit, swept allowance $c_p$ rather than pretending it is zero or infinite.
 
 \section{Numerical testbed and validation}\label{sec:testbed}
 
@@ -127,6 +127,8 @@ Actuator forces are applied by \emph{exact momentum injection}: after streaming,
 f_k \;\mathrel{+}=\; w_k\,3\,(\mathbf{c}_k\cdot\mathbf{F}) \quad\text{at fluid cells,}
 \end{equation}
 which guarantees $\sum_k \mathbf{c}_k\,\Delta f_k = \mathbf{F}$ per cell per step, independent of $\tau$. This removes a classic source of calibrated-force ambiguity (a velocity-shift-plus-source scheme over-delivered momentum by ${\sim}1.7\times$ in a channel test during development; the injection scheme eliminates the ambiguity entirely, and all $P_{\mathrm{act}}$ values below are computed from the exact injected momentum).
+
+\paragraph{Dissipation measurement.} The dissipation diagnostic $\Phi = \int_V 2\mu\, S\!:\!S\,\mathrm{d}V$ is computed with Cartesian central differences on the lattice; solid-node velocities are exactly zero, so faces at the staircased cylinder boundary contribute wall shear rather than being skipped, and a released masked variant (excluding solid-adjacent faces) is available as a bulk-wake cross-check. Because $\Delta\Phi$ is a diagnostic that is never credited in \etht{}, this discretization choice does not affect the net-power results. As an energy-balance sanity check, $\Phi$ amounts to ${\sim}22\%$ of the drag power $U F_D$ in the baseline: the remainder leaves as kinetic-energy flux through the outflow and as unsteady wake storage, which is the expected partition for a bluff-body wake, not a defect.
 
 \subsection{Validation}
 
@@ -140,7 +142,7 @@ which guarantees $\sum_k \mathbf{c}_k\,\Delta f_k = \mathbf{F}$ per cell per ste
 \footnotesize
 \begin{tabular}{lccc}
 \toprule
- & This work (8.3\% blockage) & Unconfined 2D reference \cite{schafer1996} & 4.2\% blockage run \\
+ & This work (8.3\% blockage) & Sch\"afer--Turek confined-channel benchmark (H/D\,$\approx$\,4) \cite{schafer1996} & 4.2\% blockage run \\
 \midrule
 $C_D$ & $1.567 \pm 0.009$ & $1.33$ -- $1.40$ & $1.447 \pm 0.019$ \\
 $C_L^{\mathrm{rms}}$ & $0.284$ & $0.25$ -- $0.33$ & $0.301$ \\
@@ -149,7 +151,7 @@ $St$ & $0.180$ (FFT-confirmed) & $0.165$ -- $0.17$ & $0.170$ \\
 \end{tabular}
 \end{table*}
 
-$C_L^{\mathrm{rms}}$ and $St$ fall inside the reference range. The $C_D$ offset is a geometry effect: halving the blockage ratio ($D/H$, from $8.3\%$ to $4.2\%$, with the inlet moved from $4D$ to $10D$ upstream) removes ${\sim}55\%$ of the offset and brings $St$ within $3\%$ of the unconfined value.
+$C_L^{\mathrm{rms}}$ and $St$ fall inside the reference range. The $C_D$ offset is a geometry effect: halving the blockage ratio ($D/H$, from $8.3\%$ to $4.2\%$, with the inlet moved from $4D$ to $10D$ upstream) removes ${\sim}55\%$ of the offset and brings $St$ within $3\%$ of the unconfined value. Two caveats keep this honest. First, the reference values are from the Sch\"afer--Turek \emph{confined-channel} benchmark ($H/D \approx 4$), not from unconfined experiments or a 2D reference of our geometry, so this is a benchmark-to-configuration comparison, not validation against unconfined flow. Second, on the refined grid (\S\ref{sec:grid}) the baseline $C_D$ moves further away ($1.580$), consistent with the first-order bounce-back confound discussed there; we therefore claim consistency with a known benchmark under a shared geometry, not absolute-accuracy validation.
 
 \begin{figure}[!htb]
 \centering
@@ -163,7 +165,7 @@ $C_L^{\mathrm{rms}}$ and $St$ fall inside the reference range. The $C_D$ offset 
 \item \textbf{Baseline} --- no actuation.
 \item \textbf{Steady blowing} ($F_0 = 2\times10^{-4}$) --- two base-blowing disks upstream of the cylinder shoulders \cite{corpus26481}; also run at quarter amplitude ($F_0/4$).
 \item \textbf{Periodic forcing} --- amplitude-modulated blowing locked to the shedding period ($T_{\mathrm{shed}} \approx 1155$ ts, i.e.\ $St = 0.180$).
-\item \textbf{Opposition feedback} --- two transverse base jets just downstream of the cylinder, driven by the sensed transverse velocity with gain $K = 5\times10^{-4}$ (the classical opposition-control architecture \cite{roussopoulos1993,choi1994,bewley2001} and the sensor-limited variant of \cite{corpus30484}).
+\item \textbf{Opposition feedback} --- two transverse base jets just downstream of the cylinder, driven by the instantaneous lift coefficient $C_L(t)$ with gain $K = 5\times10^{-4}$ ($f_y = -K\,C_L$, split equally between the two jets): a single global sensor standing in for the local transverse-velocity sensing of the classical opposition-control architecture \cite{roussopoulos1993,choi1994,bewley2001} and the sensor-limited variant of \cite{corpus30484}. We state this plainly because it differs from the classical feedback law: the implemented controller is a lift-reaction jet pair, and the local wall/field sensing that \emph{opposition control} strictly requires is replaced by one integrated measurement.
 \end{enumerate}
 An RL environment (Gym-style \cite{corpus15015}, \texttt{src/rl.py}) and a PPO training pipeline (\texttt{colab/}) are released for the policy-learning extension; the results in this paper use the three classical controllers plus baseline so that every number is deterministic and exactly reproducible on a laptop CPU (${\sim}30$ min/case).
 
@@ -358,11 +360,11 @@ This work was self-funded. The author thanks the open-source communities behind 
 \bibitem{corpus26481} [arXiv:2604.26481] ``A provably robust multi-jet framework applied to active flow control of an airfoil'' (arXiv preprint).
 \bibitem{corpus3613} [arXiv:2512.03613] ``Drag reduction via separation control using plasma actuators on a truck cabin side surface'' (arXiv preprint).
 \bibitem{corpus15015} [arXiv:2601.15015] ``FluidGym: a benchmark platform for RL flow control'' (arXiv preprint).
-\bibitem{roussopoulos1993} K.~Roussopoulos, \emph{Phys.\ Fluids A} \textbf{5} (1993) --- feedback control of vortex shedding.
+\bibitem{roussopoulos1993} K.~Roussopoulos, \emph{J.\ Fluid Mech.} \textbf{248} (1993) --- feedback control of vortex shedding.
 \bibitem{choi1994} H.~Choi, P.~Moin, J.~Kim, \emph{J.\ Fluid Mech.} \textbf{262} (1994) --- active turbulence control for drag reduction in channel flow.
-\bibitem{bewley2001} T.~R.~Bewley, P.~Moin, R.~Temam, \emph{Annu.\ Rev.\ Fluid Mech.} \textbf{33} (2001) --- lattice-Boltzmann proportional control review; control theory for turbulence.
-\bibitem{schafer1996} W.~Sch\"afer, S.~Turek, Notes Numer.\ Fluid Mech.\ (1996) --- the cylinder benchmark.
-\bibitem{lallemand2000} P.~Lallemand, L.-S.~Luo, \emph{J.\ Comput.\ Phys.} \textbf{159} (2000) --- lattice Boltzmann boundary conditions.
+\bibitem{bewley2001} T.~R.~Bewley, P.~Moin, R.~Temam, \emph{J.\ Fluid Mech.} \textbf{447} (2001) --- DNS-based predictive control of turbulence: an optimal benchmark for feedback algorithms.
+\bibitem{schafer1996} W.~Sch\"afer, S.~Turek, Notes Numer.\ Fluid Mech.\ (1996) --- the confined-channel cylinder benchmark ($H/D \approx 4$).
+\bibitem{lallemand2000} P.~Lallemand, L.-S.~Luo, \emph{Phys.\ Rev.\ E} \textbf{61} (2000) 6546 --- lattice Boltzmann boundary conditions.
 \bibitem{guo2002} Z.~Guo, C.~Zheng, B.~Shi, \emph{Phys.\ Rev.\ E} \textbf{65} (2002) --- forcing scheme in the lattice Boltzmann method.
 \bibitem{kruger2017} T.~Kr\"uger et al., \emph{The Lattice Boltzmann Method} (Springer, 2017).
 

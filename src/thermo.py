@@ -4,7 +4,7 @@ Lattice units (rho=1, U0, D known). All powers are per unit span.
 
   P_saved = dCd * 0.5 * U0^3 * D                 (drag-power saved)
   P_act   = <int F.u dV>                          (actuator work rate)
-  dPhi    = Phi_ctrl - Phi_base                   (extra viscous dissipation = T*Sdot_extra)
+  dPhi    = Phi_ctrl - Phi_base                   (dissipation diagnostic; NOT a ledger term)
   P_sense = c_p * f_ctrl                          (sensing+compute proxy, swept)
   P_net   = P_saved - P_act - P_sense             (exclusive accounting: dPhi is a
                                                    diagnostic, never credited)
@@ -76,7 +76,7 @@ def main():
 
     fig, ax = plt.subplots(figsize=(7, 4.2))
     ax.bar(x - 0.2, [r["P_saved"] for r in ctrl], 0.4, label="P_saved")
-    ax.bar(x + 0.2, [-(r["P_act"] + r["dPhi"]) for r in ctrl], 0.4, label="-P_act")
+    ax.bar(x + 0.2, [-(r["P_act"]) for r in ctrl], 0.4, label="-P_act")
     ax.bar(x, [r["eta_c0"] for r in ctrl], 0.4, alpha=0.35, label="P_net (c_p=0)")
     ax.axhline(0, color="k", lw=0.8)
     ax.set_xticks(x); ax.set_xticklabels(names)
