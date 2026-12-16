@@ -4,12 +4,12 @@
  "afc_report_net_balance": 3,
  "afc_aero_definition": 3,
  "afc_elec_definition": 1,
- "afc_drag_benefit_only": 4,
+ "afc_drag_benefit_only": 3,
  "pct_afc_report_power": 44.4,
  "pct_afc_net_balance": 33.3,
  "pct_aero_definition": 33.3,
  "pct_elec_definition": 11.1,
- "pct_drag_benefit_only": 44.4,
+ "pct_drag_benefit_only": 33.3,
  "note": "Full-text keyword-level re-audit after reviewer round 2 (single coder, greppable evidence in papers/txt/): the qualifying list was re-checked against the stated inclusion criterion (actuated open- or closed-loop flow) and six papers were removed with documented reasons (excluded_papers). Aero/Elec definition codes are set only for papers that report power. This supersedes corpus_audit.json (which was coded from abstracts and, on re-check, over-included six papers and mis-coded several power rows).",
  "excluded_papers": [
   {
@@ -112,7 +112,7 @@
    "net_balance": false,
    "aero_power": false,
    "elec_power": false,
-   "drag_benefit_only": true
+   "drag_benefit_only": false
   },
   {
    "id": "2601.17801",

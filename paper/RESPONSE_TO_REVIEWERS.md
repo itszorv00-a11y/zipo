@@ -101,3 +101,17 @@ So the refined-grid net-positive verdict is **statistically established, not mer
 - **Uncertainty record:** `results/pnet_uncertainty.json`
 - **Time series (both grids):** `results/*_series.npz`
 - **Full archive:** `afc-thermo.zip` (also the repository root at https://github.com/itszorv00-a11y/zipo)
+
+---
+
+## Addendum — pre-emptive strengthening (this revision, beyond the six concerns)
+
+Three remaining weaknesses were identified proactively and addressed in the same revision:
+
+1. **Single-coder audit risk.** A second, fully deterministic keyword protocol (`src/audit_second_coder.py`; pre-specified rules with negation windows, citation-attribution guards, and definition gating) was run independently on the same full texts. Agreement with the manual coding: **43/45 field assignments (95.6%), Cohen's κ = 0.77–1.0 per field**. The two disagreements are citation-attribution cases, adjudicated and documented; the protocol also caught and fixed one genuine manual coding error. This is now stated in §2 and the Limitations. (Full human double coding remains flagged as the gold standard.)
+
+2. **"What is new beyond the metric?"** A new Discussion paragraph ("What is new beyond the metric?") enumerates the four results that exist independent of the metric's idealizations: the protocol-cross-checked audit; the resolution-robust-sign / non-convergent-magnitude finding (coarse grids overstate the benefit ~4×, with the refined grid significant at 14σ); the structural actuator-work ledger (86% of samples extract work); and the break-even hardware constraint.
+
+3. **"Is this just a power budget table?"** A new Discussion paragraph ("Is this just a power budget table?") answers directly: P_net yields quantities a cost table cannot — most sharply the break-even sensing budget c_p < P_net/f_ctrl ≈ 8.4×10⁻³ (coarse) / 2.2×10⁻³ (refined), which no ΔC_D-only study can even define; plus ranking flips and per-controller falsifiability with propagated uncertainty.
+
+One further correction made during the protocol cross-check: 2604.13615 (electrokinetic flow) reports no drag/lift benefit and was moved out of the drag-benefit-only category (now 3/9 = 33%).

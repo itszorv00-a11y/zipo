@@ -8,7 +8,7 @@ rows = [
     ("2608.24435", "Feedback control of vortex shedding using data-driven modelling", True, False, True, False, False),
     ("2606.30484", "Offline accuracy is not enough: closed-loop instability and stabilisation of a wall-sensor neural estimator in opposition control", False, False, False, False, True),
     ("2606.06227", "Reward hacking in physical reinforcement learning revealed by turbulent drag reduction", True, True, True, False, False),
-    ("2604.13615", "Nonlinear scalings emerge in a linear regime: an observation in electrokinetic flow", False, False, False, False, True),
+    ("2604.13615", "Nonlinear scalings emerge in a linear regime: an observation in electrokinetic flow", False, False, False, False, False),
     ("2601.17801", "Quantum reinforcement learning-based active flow control", False, False, False, False, True),
     ("2512.03613", "Drag reduction via separation control using plasma actuators on a truck cabin side surface", True, True, False, True, False),
 ]

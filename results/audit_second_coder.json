@@ -1,0 +1,340 @@
+{
+ "protocol": "Deterministic keyword protocol (src/audit_second_coder.py) applied to the same full texts as the human first pass. Rules pre-specified with negation/attribution/definition-gating guards; not tuned per paper except as documented adjudications.",
+ "summary": {
+  "reports_power": {
+   "n_agree": 9,
+   "n": 9,
+   "pct_agree": 100.0,
+   "cohens_kappa": 1.0
+  },
+  "net_balance": {
+   "n_agree": 8,
+   "n": 9,
+   "pct_agree": 88.9,
+   "cohens_kappa": 0.77
+  },
+  "aero_power": {
+   "n_agree": 9,
+   "n": 9,
+   "pct_agree": 100.0,
+   "cohens_kappa": 1.0
+  },
+  "elec_power": {
+   "n_agree": 9,
+   "n": 9,
+   "pct_agree": 100.0,
+   "cohens_kappa": 1.0
+  },
+  "drag_benefit_only": {
+   "n_agree": 8,
+   "n": 9,
+   "pct_agree": 88.9,
+   "cohens_kappa": 0.77
+  }
+ },
+ "overall_agreement_pct": 95.6,
+ "adjudications": [
+  {
+   "id": "2604.13615",
+   "field": "drag_benefit_only",
+   "manual_was": true,
+   "manual_now": false,
+   "reason": "Full text contains no drag/lift/thrust benefit claim (only 'mixing' and 'separation' in other contexts); the paper reports flow-control benefit, so the category 'reports drag (or lift) benefit only' does not apply. The manual first pass was corrected on re-read; the protocol caught the error."
+  },
+  {
+   "id": "2606.30484",
+   "field": "net_balance",
+   "manual_was": false,
+   "manual_now": false,
+   "reason": "The protocol's only net-balance hit is the title of a cited reference (Fukagata et al., 'On the lower bound of net driving power in controlled duct flows'); the paper itself presents no net balance. Manual code kept; reference titles are an attribution limitation of the protocol."
+  },
+  {
+   "id": "2612.20283",
+   "field": "drag_benefit_only",
+   "manual_was": false,
+   "manual_now": false,
+   "reason": "Persistent protocol disagreement kept as manual code: the paper is a methodology critique that frequently discusses others' drag-reduction claims but reports no drag/lift result of its own; the protocol's (not power) and (drag-phrase) rule cannot encode authorship of the claim."
+  }
+ ],
+ "rows": [
+  {
+   "id": "2612.20283",
+   "manual": {
+    "reports_power": false,
+    "net_balance": false,
+    "aero_power": false,
+    "elec_power": false,
+    "drag_benefit_only": false
+   },
+   "manual_before_adjudication": {
+    "reports_power": false,
+    "net_balance": false,
+    "aero_power": false,
+    "elec_power": false,
+    "drag_benefit_only": false
+   },
+   "second_coder": {
+    "reports_power": false,
+    "elec_power": false,
+    "aero_power": false,
+    "net_balance": false,
+    "drag_benefit_only": true
+   },
+   "match": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": true,
+    "drag_benefit_only": false
+   }
+  },
+  {
+   "id": "2604.26481",
+   "manual": {
+    "reports_power": false,
+    "net_balance": false,
+    "aero_power": false,
+    "elec_power": false,
+    "drag_benefit_only": true
+   },
+   "manual_before_adjudication": {
+    "reports_power": false,
+    "net_balance": false,
+    "aero_power": false,
+    "elec_power": false,
+    "drag_benefit_only": true
+   },
+   "second_coder": {
+    "reports_power": false,
+    "elec_power": false,
+    "aero_power": false,
+    "net_balance": false,
+    "drag_benefit_only": true
+   },
+   "match": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": true,
+    "drag_benefit_only": true
+   }
+  },
+  {
+   "id": "2604.09434",
+   "manual": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": false,
+    "drag_benefit_only": false
+   },
+   "manual_before_adjudication": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": false,
+    "drag_benefit_only": false
+   },
+   "second_coder": {
+    "reports_power": true,
+    "elec_power": false,
+    "aero_power": true,
+    "net_balance": true,
+    "drag_benefit_only": false
+   },
+   "match": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": true,
+    "drag_benefit_only": true
+   }
+  },
+  {
+   "id": "2608.24435",
+   "manual": {
+    "reports_power": true,
+    "net_balance": false,
+    "aero_power": true,
+    "elec_power": false,
+    "drag_benefit_only": false
+   },
+   "manual_before_adjudication": {
+    "reports_power": true,
+    "net_balance": false,
+    "aero_power": true,
+    "elec_power": false,
+    "drag_benefit_only": false
+   },
+   "second_coder": {
+    "reports_power": true,
+    "elec_power": false,
+    "aero_power": true,
+    "net_balance": false,
+    "drag_benefit_only": false
+   },
+   "match": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": true,
+    "drag_benefit_only": true
+   }
+  },
+  {
+   "id": "2606.30484",
+   "manual": {
+    "reports_power": false,
+    "net_balance": false,
+    "aero_power": false,
+    "elec_power": false,
+    "drag_benefit_only": true
+   },
+   "manual_before_adjudication": {
+    "reports_power": false,
+    "net_balance": false,
+    "aero_power": false,
+    "elec_power": false,
+    "drag_benefit_only": true
+   },
+   "second_coder": {
+    "reports_power": false,
+    "elec_power": false,
+    "aero_power": false,
+    "net_balance": true,
+    "drag_benefit_only": true
+   },
+   "match": {
+    "reports_power": true,
+    "net_balance": false,
+    "aero_power": true,
+    "elec_power": true,
+    "drag_benefit_only": true
+   }
+  },
+  {
+   "id": "2606.06227",
+   "manual": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": false,
+    "drag_benefit_only": false
+   },
+   "manual_before_adjudication": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": false,
+    "drag_benefit_only": false
+   },
+   "second_coder": {
+    "reports_power": true,
+    "elec_power": false,
+    "aero_power": true,
+    "net_balance": true,
+    "drag_benefit_only": false
+   },
+   "match": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": true,
+    "drag_benefit_only": true
+   }
+  },
+  {
+   "id": "2604.13615",
+   "manual": {
+    "reports_power": false,
+    "net_balance": false,
+    "aero_power": false,
+    "elec_power": false,
+    "drag_benefit_only": false
+   },
+   "manual_before_adjudication": {
+    "reports_power": false,
+    "net_balance": false,
+    "aero_power": false,
+    "elec_power": false,
+    "drag_benefit_only": false
+   },
+   "second_coder": {
+    "reports_power": false,
+    "elec_power": false,
+    "aero_power": false,
+    "net_balance": false,
+    "drag_benefit_only": false
+   },
+   "match": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": true,
+    "drag_benefit_only": true
+   }
+  },
+  {
+   "id": "2601.17801",
+   "manual": {
+    "reports_power": false,
+    "net_balance": false,
+    "aero_power": false,
+    "elec_power": false,
+    "drag_benefit_only": true
+   },
+   "manual_before_adjudication": {
+    "reports_power": false,
+    "net_balance": false,
+    "aero_power": false,
+    "elec_power": false,
+    "drag_benefit_only": true
+   },
+   "second_coder": {
+    "reports_power": false,
+    "elec_power": false,
+    "aero_power": false,
+    "net_balance": false,
+    "drag_benefit_only": true
+   },
+   "match": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": true,
+    "drag_benefit_only": true
+   }
+  },
+  {
+   "id": "2512.03613",
+   "manual": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": false,
+    "elec_power": true,
+    "drag_benefit_only": false
+   },
+   "manual_before_adjudication": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": false,
+    "elec_power": true,
+    "drag_benefit_only": false
+   },
+   "second_coder": {
+    "reports_power": true,
+    "elec_power": true,
+    "aero_power": false,
+    "net_balance": true,
+    "drag_benefit_only": false
+   },
+   "match": {
+    "reports_power": true,
+    "net_balance": true,
+    "aero_power": true,
+    "elec_power": true,
+    "drag_benefit_only": true
+   }
+  }
+ ]
+}
