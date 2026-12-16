@@ -63,7 +63,7 @@ Our central claim is deliberately narrow and defensible: \emph{not} ``nobody mea
 We assembled a corpus of 100 recent arXiv papers: 55 in thermodynamics/statistical mechanics and 45 in aerodynamics (March 2025 -- December 2026 window of the search). All were downloaded, text-extracted, and keyword-audited. The full corpus metadata accompany the companion dataset.
 
 \subsection{Method}
-From the 45 aerodynamics papers, 15 qualify as active-flow-control studies (the remainder are passive control, geometry optimization, or surrogate modeling). For each qualifying paper we recorded: (a) whether actuator/input power is reported at all; (b) which definition is used (aerodynamic jet power $\oint p\,\mathbf{u}\cdot\mathbf{n}\,\mathrm{d}A$ plus kinetic flux, or electrical input); (c) whether any \emph{net} balance (saved vs.\ spent) is presented.
+From the 45 aerodynamics papers, 15 qualify as active-flow-control studies (the remainder are passive control, geometry optimization, or surrogate modeling). For each qualifying paper we recorded: (a) whether actuator/input power is reported at all; (b) which definition is used (aerodynamic jet power $\oint p\,\mathbf{u}\cdot\mathbf{n}\,\mathrm{d}A$ plus kinetic flux, or electrical input); (c) whether any \emph{net} balance (saved vs.\ spent) is presented. The evaluation-methodology concerns documented for one popular RL-flow-control platform \cite{corpus3613} make this audit necessary rather than optional.
 
 \subsection{Findings}
 \begin{table*}[t]
@@ -119,7 +119,7 @@ All simulations are in lattice units ($\rho=1$). Given a chosen $\Delta x$ and $
 \section{Numerical testbed and validation}\label{sec:testbed}
 
 \subsection{Solver}
-We use a D2Q9 lattice-Boltzmann solver (BGK collision) with halfway bounce-back on the cylinder, a reconstructing inlet (incoming populations from the free-stream equilibrium), zero-gradient outflow, and far-field Dirichlet top/bottom boundaries. Domain $400\times240$, cylinder $D=20$, $\U = 0.1$, $Re=100$ ($\tau = 0.56$). Shedding is triggered by a small physical wake disturbance at $t=0$ (amplitude $0.1\,\U$); no artificial forcing thereafter. Each case runs $60{,}000$ steps; statistics are taken over the last $30{,}000$ ($\approx 26$ shedding periods).
+We use a D2Q9 lattice-Boltzmann solver (BGK collision) \cite{lallemand2000,guo2002,kruger2017} with halfway bounce-back on the cylinder, a reconstructing inlet (incoming populations from the free-stream equilibrium), zero-gradient outflow, and far-field Dirichlet top/bottom boundaries. Domain $400\times240$, cylinder $D=20$, $\U = 0.1$, $Re=100$ ($\tau = 0.56$). Shedding is triggered by a small physical wake disturbance at $t=0$ (amplitude $0.1\,\U$); no artificial forcing thereafter. Each case runs $60{,}000$ steps; statistics are taken over the last $30{,}000$ ($\approx 26$ shedding periods).
 
 Actuator forces are applied by \emph{exact momentum injection}: after streaming,
 \begin{equation}
@@ -139,7 +139,7 @@ which guarantees $\sum_k \mathbf{c}_k\,\Delta f_k = \mathbf{F}$ per cell per ste
 \footnotesize
 \begin{tabular}{lccc}
 \toprule
- & This work (8.3\% blockage) & Unconfined 2D reference & 4.2\% blockage run \\
+ & This work (8.3\% blockage) & Unconfined 2D reference \cite{schafer1996} & 4.2\% blockage run \\
 \midrule
 $C_D$ & $1.567 \pm 0.009$ & $1.33$ -- $1.40$ & $1.447 \pm 0.019$ \\
 $C_L^{\mathrm{rms}}$ & $0.284$ & $0.25$ -- $0.33$ & $0.301$ \\
@@ -160,11 +160,11 @@ $C_L^{\mathrm{rms}}$ and $St$ fall inside the reference range. The $C_D$ offset 
 \subsection{Controllers}
 \begin{enumerate}
 \item \textbf{Baseline} --- no actuation.
-\item \textbf{Steady blowing} ($F_0 = 2\times10^{-4}$) --- two base-blowing disks upstream of the cylinder shoulders; also run at quarter amplitude ($F_0/4$).
+\item \textbf{Steady blowing} ($F_0 = 2\times10^{-4}$) --- two base-blowing disks upstream of the cylinder shoulders \cite{corpus26481}; also run at quarter amplitude ($F_0/4$).
 \item \textbf{Periodic forcing} --- amplitude-modulated blowing locked to the shedding period ($T_{\mathrm{shed}} \approx 1155$ ts, i.e.\ $St = 0.180$).
 \item \textbf{Opposition feedback} --- two transverse base jets just downstream of the cylinder, driven by the sensed transverse velocity with gain $K = 5\times10^{-4}$ (the classical opposition-control architecture \cite{roussopoulos1993,choi1994,bewley2001} and the sensor-limited variant of \cite{corpus30484}).
 \end{enumerate}
-An RL environment (Gym-style, \texttt{src/rl.py}) and a PPO training pipeline (\texttt{colab/}) are released for the policy-learning extension; the results in this paper use the three classical controllers plus baseline so that every number is deterministic and exactly reproducible on a laptop CPU (${\sim}30$ min/case).
+An RL environment (Gym-style \cite{corpus15015}, \texttt{src/rl.py}) and a PPO training pipeline (\texttt{colab/}) are released for the policy-learning extension; the results in this paper use the three classical controllers plus baseline so that every number is deterministic and exactly reproducible on a laptop CPU (${\sim}30$ min/case).
 
 \section{Results}\label{sec:results}
 
@@ -309,10 +309,10 @@ We proposed a single, named, unit-consistent thermodynamic metric (\etht{} / NPS
 The metric costs one extra field per simulation (the dissipation integral) and one honest row per paper (the actuator-power definition). We believe it should become standard reporting practice, and we release everything needed to compute it.
 
 \section*{Data and code availability}
-Everything in the companion repository: \texttt{src/} (solver, controllers, metric, audit, RL environment), \texttt{experiments/run\_case.py} (single-command reproduction, checkpoint/resume-safe), \texttt{colab/AFC\_RL\_Colab.ipynb} (free-tier GPU training), \texttt{docs/} (research plan and gap analysis), \texttt{results/} (all time series, summaries, plots for the tables above).
+Everything in the companion repository \url{https://github.com/itszorv00-a11y/zipo} (a bundled archive \texttt{afc-thermo.zip} is deposited on figshare; DOI assigned on publication): \texttt{src/} (solver, controllers, metric, audit, RL environment), \texttt{experiments/run\_case.py} (single-command reproduction, checkpoint/resume-safe), \texttt{colab/AFC\_RL\_Colab.ipynb} (free-tier GPU training), \texttt{docs/} (research plan and gap analysis), \texttt{results/} (all time series, summaries, plots for the tables above).
 
 \section*{Acknowledgements}
-[To be completed.]
+This work was self-funded. The author thanks the open-source communities behind NumPy, Matplotlib, Gymnasium and stable-baselines3, and the arXiv authors whose papers constitute the audited corpus.
 
 \begin{thebibliography}{15}
 
