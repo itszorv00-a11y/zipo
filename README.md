@@ -24,7 +24,7 @@ src/rl.py         Gym-style RL environment (for PPO)
 experiments/      run_case.py (checkpoint/resume), diag_drag.py (force diagnostics)
 results/          time series, summaries, eta_ranking.json, plots
 colab/            free Colab GPU: RL training + Drive checkpoints
-paper/            main.tex / main.pdf / PAPER.md (current version), RESPONSE_TO_REVIEWERS.md
+paper/            main.tex / main.pdf / PAPER.md (current version)
 docs/             research plan, gap analysis (100-paper corpus), low-budget plan
 ```
 
