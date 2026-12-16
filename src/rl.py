@@ -13,9 +13,14 @@ sys.path.insert(0, os.path.dirname(__file__))
 from lbm import LBM                    # noqa: E402
 from control import _clear, _disk_force  # noqa: E402
 
+import gymnasium as gym
+from gymnasium import spaces
 
-class AFCEnv:
+
+class AFCEnv(gym.Env):
     """One episode = n_periods shedding periods with actuation."""
+    metadata = {"render_modes": []}
+
     def __init__(self, nx=240, ny=140, D=14, U0=0.1, Re=100.0,
                  F0=2e-4, n_periods=2, w_act=1.0, w_cl=0.1, seed=0):
         self.sim = LBM(nx=nx, ny=ny, D=D, cyl_x=3 * D, cyl_y=ny // 2,
@@ -29,8 +34,11 @@ class AFCEnv:
         self.t = 0
         self._cl_ema, self._cd_ema = 0.0, self.cd_base
         self._cl_sq, self._cl_n = 0.0, 0
+        self.action_space = spaces.Box(-1.0, 1.0, shape=(2,), dtype=np.float32)
+        self.observation_space = spaces.Box(-100.0, 100.0, shape=(5,), dtype=np.float32)
 
-    def reset(self, seed=None):
+    def reset(self, seed=None, options=None):
+        super().reset(seed=seed)
         if seed is not None:
             self.sim.rng = np.random.default_rng(seed)
         self.sim.f[:] = np.tile(
@@ -39,7 +47,7 @@ class AFCEnv:
         self.a[:] = 0; self.t = 0
         self._cl_ema, self._cd_ema = 0.0, self.cd_base
         self._cl_sq, self._cl_n = 0.0, 0
-        return self._obs()
+        return self._obs(), {}
 
     def _obs(self):
         self.obs[:] = [self._cl_ema, self._cl_ema - self.obs[0], self._cd_ema,
@@ -74,4 +82,4 @@ class AFCEnv:
         done = self.t >= self.ep_len
         info = {"cd": cd_last, "cl": cl_last, "cl_rms": cl_rms, "p_act": p_act,
                 "eta_proxy": -20.0 * (self._cd_ema - self.cd_base) - p_act}
-        return self._obs(), float(reward), done, info
+        return self._obs(), float(reward), bool(done), False, info
