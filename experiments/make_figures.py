@@ -66,7 +66,7 @@ def fig_cd_series(res):
     fig, ax = plt.subplots(figsize=(6.6, 2.6))
     for c in CASES:
         s = load_series(res, c)
-        m = s["step"] * SAMPLE_EVERY >= 30000
+        m = s["step"] >= 30000
         t = t_lattice(s["step"])
         ax.plot(t, s["cd"], color=COLORS[c], lw=0.5, alpha=0.35)
         roll = np.convolve(s["cd"], np.ones(200) / 200, mode="same")
@@ -85,7 +85,7 @@ def fig_cl_series(res):
     for c in CASES:
         s = load_series(res, c)
         t = t_lattice(s["step"])
-        m = s["step"] * SAMPLE_EVERY >= 30000
+        m = s["step"] >= 30000
         ax.plot(t[m], s["cl"][m], color=COLORS[c], lw=0.5, alpha=0.8,
                 label=f"{LABELS[c]} ($C_L^{{rms}}$={np.sqrt(np.mean(s['cl'][m]**2)):.3f})")
     ax.set_xlabel(r"$t\,U_0/D$ (convective time)")
@@ -100,7 +100,7 @@ def fig_cl_psd(res):
     fig, ax = plt.subplots(figsize=(4.6, 3.0))
     for c in CASES:
         s = load_series(res, c)
-        m = s["step"] * SAMPLE_EVERY >= 30000
+        m = s["step"] >= 30000
         cl = s["cl"][m] - s["cl"][m].mean()
         n = len(cl)
         f = np.fft.rfftfreq(n, d=SAMPLE_EVERY)
@@ -158,9 +158,9 @@ def fig_eta_vs_sensing(res):
     fig, ax = plt.subplots(figsize=(4.6, 3.2))
     for r in rows:
         c = COLORS[r["case"]]
-        eta = r["P_saved"] - r["P_act"] - r["dPhi"] - cps
+        eta = r["P_saved"] - r["P_act"] - cps
         ax.semilogx(cps, eta, color=c, label=LABELS[r["case"]])
-        be = max(r["P_saved"] - r["P_act"] - r["dPhi"], 0.0)
+        be = max(r["P_saved"] - r["P_act"], 0.0)
         if be > 0:
             ax.axvline(be, color=c, ls=":", lw=0.7)
     ax.axhline(0, color="k", lw=0.8)
@@ -194,7 +194,7 @@ def fig_scatter(res):
 
 # ---------------------------------------------------------------- Fig: audit bars
 def fig_audit(res):
-    a = json.load(open(os.path.join(res, "corpus_audit.json")))
+    a = json.load(open(os.path.join(res, "corpus_audit_corrected.json")))
     n = a["afc_papers"]
     cats = [
         ("Reports actuator\npower at all", a["afc_report_any_power"]),
@@ -224,11 +224,11 @@ def fig_validation(res):
                    ("baseline_wide", "Wide domain (2.1% blockage)")]:
         s = load_series(res, c)
         t = t_lattice(s["step"])
-        m = s["step"] * SAMPLE_EVERY >= 20000
+        m = s["step"] >= 20000
         roll = np.convolve(s["cd"], np.ones(200) / 200, mode="same")
         ax.plot(t[m], roll[m], color=COLORS["baseline"] if c == "baseline" else "#009E73",
                 label=lab)
-        tail = s["cd"][s["step"] * SAMPLE_EVERY >= 30000]
+        tail = s["cd"][s["step"] >= 30000]
         ax.axhline(tail.mean(), ls=":", lw=0.8,
                    color=COLORS["baseline"] if c == "baseline" else "#009E73")
         ax.text(t[-1] * 0.99, tail.mean() + 0.004, f"{tail.mean():.3f}±{tail.std():.3f}",

@@ -1,0 +1,138 @@
+{
+ "afc_papers": 9,
+ "afc_report_any_power": 4,
+ "afc_report_net_balance": 3,
+ "afc_aero_definition": 3,
+ "afc_elec_definition": 1,
+ "afc_drag_benefit_only": 4,
+ "pct_afc_report_power": 44.4,
+ "pct_afc_net_balance": 33.3,
+ "pct_aero_definition": 33.3,
+ "pct_elec_definition": 11.1,
+ "pct_drag_benefit_only": 44.4,
+ "note": "Full-text keyword-level re-audit after reviewer round 2 (single coder, greppable evidence in papers/txt/): the qualifying list was re-checked against the stated inclusion criterion (actuated open- or closed-loop flow) and six papers were removed with documented reasons (excluded_papers). Aero/Elec definition codes are set only for papers that report power. This supersedes corpus_audit.json (which was coded from abstracts and, on re-check, over-included six papers and mis-coded several power rows).",
+ "excluded_papers": [
+  {
+   "id": "2611.13399",
+   "title": "Lift-element-based dynamic network of vortex gust-airfoil interactions",
+   "reason": "No actuation: input-output network analysis of gust-airfoil interaction, fails the inclusion criterion (actuated flow required)."
+  },
+  {
+   "id": "2610.29867",
+   "title": "Swarmlet: a GPU-resident reformulated vortex particle method for coupled multirotor aerodynamics and flight dynamics",
+   "reason": "A solver paper; vehicle flight control but no flow actuation, fails the inclusion criterion."
+  },
+  {
+   "id": "2611.31789",
+   "title": "Three-dimensional wake reconstruction and cross-scale transfer for floating offshore wind turbines",
+   "reason": "Wake reconstruction/estimation only; no control loop, fails the inclusion criterion."
+  },
+  {
+   "id": "2607.13496",
+   "title": "Turbulent boundary layers altered by passively rotating discs",
+   "reason": "Passive device only; directly contradicts the stated exclusion of passive studies (flagged in review)."
+  },
+  {
+   "id": "2603.02779",
+   "title": "Improved stability-based transition transport model for airships incorporating wall heating effects",
+   "reason": "Transition modeling with passive wall heating; no actuation or control loop, fails the inclusion criterion."
+  },
+  {
+   "id": "2601.06955",
+   "title": "Identifying skin-friction generation structures in turbulent channel flows",
+   "reason": "Identification/analysis study; no control loop, fails the inclusion criterion."
+  }
+ ],
+ "rows": [
+  {
+   "id": "2612.20283",
+   "title": "Invalid comparisons and unrealizable controllers in the HydroGym platform for fluid dynamics",
+   "is_afc": true,
+   "reports_power": false,
+   "net_balance": false,
+   "aero_power": false,
+   "elec_power": false,
+   "drag_benefit_only": false
+  },
+  {
+   "id": "2604.26481",
+   "title": "A provably robust multi-jet framework applied to active flow control of an airfoil in weakly compressible flow",
+   "is_afc": true,
+   "reports_power": false,
+   "net_balance": false,
+   "aero_power": false,
+   "elec_power": false,
+   "drag_benefit_only": true
+  },
+  {
+   "id": "2604.09434",
+   "title": "Physics-guided surrogate learning enables zero-shot control of turbulent wings",
+   "is_afc": true,
+   "reports_power": true,
+   "net_balance": true,
+   "aero_power": true,
+   "elec_power": false,
+   "drag_benefit_only": false
+  },
+  {
+   "id": "2608.24435",
+   "title": "Feedback control of vortex shedding using data-driven modelling",
+   "is_afc": true,
+   "reports_power": true,
+   "net_balance": false,
+   "aero_power": true,
+   "elec_power": false,
+   "drag_benefit_only": false
+  },
+  {
+   "id": "2606.30484",
+   "title": "Offline accuracy is not enough: closed-loop instability and stabilisation of a wall-sensor neural estimator in opposition control",
+   "is_afc": true,
+   "reports_power": false,
+   "net_balance": false,
+   "aero_power": false,
+   "elec_power": false,
+   "drag_benefit_only": true
+  },
+  {
+   "id": "2606.06227",
+   "title": "Reward hacking in physical reinforcement learning revealed by turbulent drag reduction",
+   "is_afc": true,
+   "reports_power": true,
+   "net_balance": true,
+   "aero_power": true,
+   "elec_power": false,
+   "drag_benefit_only": false
+  },
+  {
+   "id": "2604.13615",
+   "title": "Nonlinear scalings emerge in a linear regime: an observation in electrokinetic flow",
+   "is_afc": true,
+   "reports_power": false,
+   "net_balance": false,
+   "aero_power": false,
+   "elec_power": false,
+   "drag_benefit_only": true
+  },
+  {
+   "id": "2601.17801",
+   "title": "Quantum reinforcement learning-based active flow control",
+   "is_afc": true,
+   "reports_power": false,
+   "net_balance": false,
+   "aero_power": false,
+   "elec_power": false,
+   "drag_benefit_only": true
+  },
+  {
+   "id": "2512.03613",
+   "title": "Drag reduction via separation control using plasma actuators on a truck cabin side surface",
+   "is_afc": true,
+   "reports_power": true,
+   "net_balance": true,
+   "aero_power": false,
+   "elec_power": true,
+   "drag_benefit_only": false
+  }
+ ]
+}

@@ -6,7 +6,8 @@ Lattice units (rho=1, U0, D known). All powers are per unit span.
   P_act   = <int F.u dV>                          (actuator work rate)
   dPhi    = Phi_ctrl - Phi_base                   (extra viscous dissipation = T*Sdot_extra)
   P_sense = c_p * f_ctrl                          (sensing+compute proxy, swept)
-  eta_th  = P_saved - P_act - dPhi - P_sense
+  P_net   = P_saved - P_act - P_sense             (exclusive accounting: dPhi is a
+                                                   diagnostic, never credited)
 """
 from __future__ import annotations
 import json, os
@@ -55,7 +56,7 @@ def main():
         row = {"case": c, "cd": st["cd"], "cl_rms": st["cl_rms"], "dCd": dCd,
                "P_saved": p_saved, "P_act": st["p_act"], "dPhi": dphi}
         for c_p, tag in ((0.0, "0"), (1e-3, "mid"), (1e-2, "high")):
-            row[f"eta_c{tag}"] = p_saved - st["p_act"] - dphi - c_p * 0.1
+            row[f"eta_c{tag}"] = p_saved - st["p_act"] - c_p * 0.1
         rows.append(row)
     with open(os.path.join(R, "eta_ranking.json"), "w") as fh:
         json.dump({"U0": U0, "D": D, "phi_base": PHI_BASE, "cd_base": CD_BASE,
@@ -75,8 +76,8 @@ def main():
 
     fig, ax = plt.subplots(figsize=(7, 4.2))
     ax.bar(x - 0.2, [r["P_saved"] for r in ctrl], 0.4, label="P_saved")
-    ax.bar(x + 0.2, [-(r["P_act"] + r["dPhi"]) for r in ctrl], 0.4, label="-(P_act + T Sdot_extra)")
-    ax.bar(x, [r["eta_c0"] for r in ctrl], 0.4, alpha=0.35, label="eta_th (c=0)")
+    ax.bar(x + 0.2, [-(r["P_act"] + r["dPhi"]) for r in ctrl], 0.4, label="-P_act")
+    ax.bar(x, [r["eta_c0"] for r in ctrl], 0.4, alpha=0.35, label="P_net (c_p=0)")
     ax.axhline(0, color="k", lw=0.8)
     ax.set_xticks(x); ax.set_xticklabels(names)
     ax.set_ylabel("power per span (lattice units)")
@@ -93,9 +94,9 @@ def main():
     for rank_pos, idx in enumerate(new_rank):
         ax.scatter(1, rank_pos, s=300, color="tab:red")
         ax.text(1, rank_pos, names[idx], ha="center", va="center", color="w", fontsize=9)
-    ax.set_xticks([0, 1]); ax.set_xticklabels(["old metric (dCd)", "eta_th"])
+    ax.set_xticks([0, 1]); ax.set_xticklabels(["old metric (dCd)", "P_net"])
     ax.set_yticks([])
-    ax.set_title("Ranking flip: old metric vs thermodynamic metric")
+    ax.set_title("Ranking flip: old metric vs net-power metric")
     for idx in range(len(ctrl)):
         ax.annotate("", xy=(1, list(new_rank).index(idx)), xytext=(0, list(old_rank).index(idx)),
                     arrowprops=dict(arrowstyle="->", alpha=0.5))

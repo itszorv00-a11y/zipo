@@ -8,7 +8,7 @@
 
 ## Abstract
 
-Active flow control (AFC) studies routinely report drag reduction, but only sporadically report the power spent to achieve it, and when they do, the definitions are inconsistent: some report the aerodynamic jet power, others the electrical input, and few present a net balance. In a keyword-level audit of 15 qualifying AFC papers drawn from a 100-paper corpus spanning recent thermodynamics and aerodynamics literature, we find that only 40% present any net power balance and approximately 47% mix aerodynamic and electrical power definitions. We propose a single accounting metric — the *net thermodynamic power (P_net)* P_net, equivalently a Net Power Saving Ratio (NPSR) — that charges every controller with (i) the drag power saved, (ii) the actuator work rate, (iii) the change in resolved viscous dissipation (entropy production) it causes in the flow, and (iv) a sensing/computation allowance. We demonstrate the metric in direct numerical simulations of a cylinder at Re = 100 with three open-loop controllers (steady blowing at two amplitudes, periodic forcing at the shedding frequency) and one feedback controller (opposition control), all acting on the same validated lattice-Boltzmann testbed. The conventional metric (ΔCd) and P_net tell qualitatively different stories: all three open-loop controllers change drag by ≤ 0.2% — "negligible" under ΔCd — yet each burns 24–68× more actuator power than any drag power it could conceivably save (P_net = −3.4×10⁻⁴ … −1.4×10⁻³ in lattice power units per span). Opposition control (5.4% drag reduction, Cl_rms −40%) is the only controller with a positive net balance (P_net = +1.02×10⁻³ with an idealized actuator), and its benefit exceeds its ΔCd-implied value by ~20% because it *reduces* wake dissipation by 5.0% while its mean actuator work rate is ≈ 0. The break-even sensing allowance is c_p ≈ 10⁻² — a quantitative design constraint on sensing hardware that ΔCd alone cannot produce. We argue that P_net (or NPSR) should become the standard figure of merit for AFC, and we release the complete pipeline (solver, controllers, metric, audit, RL environment) for reproducibility.
+Active flow control (AFC) studies routinely report drag reduction, but only sporadically report the power spent to achieve it, and when they do, the definitions are inconsistent: some report the aerodynamic jet power, others the electrical input, and few present a net balance. In a full-text keyword-level audit of 9 qualifying AFC papers drawn from a 100-paper corpus spanning recent thermodynamics and aerodynamics literature, we find that only 44% report any actuator power at all, only one-third present a net power balance, and the power definitions that are used split between aerodynamic and electrical conventions. We propose a single accounting metric — the *net thermodynamic power (P_net)* P_net, equivalently a Net Power Saving Ratio (NPSR) — that charges every controller with (i) the drag power saved, (ii) the actuator work rate, and (iii) a sensing/computation allowance. The change in resolved viscous dissipation (entropy production) is measured and reported as a *diagnostic* but never credited inside P_net: drag power and dissipation are coupled channels of the same kinetic-energy budget, and crediting both risks double-counting. We demonstrate the metric in direct numerical simulations of a cylinder at Re = 100 with three open-loop controllers (steady blowing at two amplitudes, periodic forcing at the shedding frequency) and one feedback controller (opposition control), all acting on the same validated lattice-Boltzmann testbed. The conventional metric (ΔCd) and P_net tell qualitatively different stories: all three open-loop controllers change drag by ≤ 0.2% — "negligible" under ΔCd — yet each burns 24–68× more actuator power than any drag power it could conceivably save (P_net = −3.2×10⁻⁴ … −1.3×10⁻³ in lattice power units per span). Opposition control (5.4% drag reduction, Cl_rms −40%) is the only controller with a positive net balance (P_net = +8.4×10⁻⁴ ± 1.4×10⁻⁵ at the standard resolution; +2.2×10⁻⁴ ± 1.6×10⁻⁵ at 1.4× finer resolution — both significant at >14σ, with an idealized actuator) while its mean actuator work rate is ≈ 0. It also lowers wake dissipation by 4.9% (1.1% refined), a wake-state diagnostic we report but do not credit. The break-even sensing allowance is c_p ≈ 8.4×10⁻³ at the standard resolution and 2.2×10⁻³ at the refined one — a quantitative design constraint on sensing hardware that ΔCd alone cannot produce. We argue that P_net (or NPSR) should become the standard figure of merit for AFC, and we release the complete pipeline (solver, controllers, metric, audit, RL environment) for reproducibility.
 
 **Keywords:** active flow control, drag reduction, entropy production, net thermodynamic power (P_net), opposition control, lattice Boltzmann method, cylinder wake.
 
@@ -40,20 +40,21 @@ We assembled a corpus of 100 recent arXiv papers: 55 in thermodynamics/statistic
 
 ### 2.2 Method
 
-From the 45 aerodynamics papers, 15 qualify as active-flow-control studies (the remainder are passive control, geometry optimization, or surrogate modeling). For each qualifying paper we recorded: (a) whether actuator/input power is reported at all; (b) which definition is used (aerodynamic jet power ∮p u·n dA + kinetic flux, or electrical input); (c) whether any *net* balance (saved vs. spent) is presented.
+From the 45 aerodynamics papers, 15 initially qualified as active-flow-control studies. Following external review we re-verified every entry against the inclusion criterion from the downloaded full texts and removed six: two purely passive studies (passively rotating discs; wall heating without actuation), three studies with no control loop (gust–airfoil network analysis; wake reconstruction; a vortex-particle solver demonstration), and one identification study without actuation. The remaining **9** qualify unambiguously; the excluded list with per-paper reasons is part of the released audit record (`results/corpus_audit_corrected.json`). One author coded all papers (single coder; a stated limitation). For each qualifying paper we recorded, from the full text: (a) whether actuator/input power is reported at all; (b) which definition is used (aerodynamic jet power ∮p u·n dA + kinetic flux, or electrical input); (c) whether any *net* balance (saved vs. spent) is presented. **Scope guard:** with n = 9, the percentages characterize this sample only.
 
 ### 2.3 Findings
 
-| Practice | Share of 15 qualifying AFC papers |
+| Practice | Share of 9 qualifying AFC papers |
 |---|---|
-| Reports actuator/input power at all | ~53% |
-| Presents a net power balance (saved vs. spent) | **40%** |
-| Mixes aerodynamic and electrical power definitions | **~47%** |
-| Reports drag (or lift) benefit only | ~47% |
+| Reports actuator/input power at all | 44% (4/9) |
+| Presents a net power balance (saved vs. spent) | **33%** (3/9) |
+| Of those reporting power: aerodynamic definition | 3 of 4 |
+| Of those reporting power: electrical definition | 1 of 4 |
+| Reports drag (or lift) benefit only, no power accounting | 44% (4/9) |
 
 *Interpretation guard:* we do not claim that "nobody measures power" — some communities (synthetic jets, plasma actuators) do. The defensible claims are: power reporting is **sporadic**, **definitionally inconsistent**, and **rarely netted**. It is exactly this inconsistency that motivates a single named metric with an explicit cost table (§3), because two papers reporting "power" can be off by a factor of (1/η_elec) while appearing to describe the same quantity.
 
-The audit data accompany the repository (`src/audit.py`, `results/corpus_audit.json`).
+The audit data accompany the repository (`src/audit.py`, `results/corpus_audit_corrected.json`, which supersedes the abstract-level `corpus_audit.json`).
 
 ---
 
@@ -64,9 +65,11 @@ The audit data accompany the repository (`src/audit.py`, `results/corpus_audit.j
 Per unit span, for incompressible isothermal flow, the *net thermodynamic power (P_net)* of a controller is the net power it returns to the system:
 
 ```
-P_net = P_saved − P_act − T Ṡ_extra − P_sense
-NPSR = P_net / max(P_saved, ε)      (dimensionless; we report both)
+P_net = P_saved − P_act − P_sense
+NPSR = P_net / P_saved      (defined only for P_saved > 0)
 ```
+
+**Why the dissipation term is a diagnostic, not a credit.** An earlier formulation also credited T Ṡ_extra = Φ_ctrl − Φ_base as a fourth additive term. We no longer do so: the drag-power saving and the dissipation change are not independent income channels — both follow from the same rearrangement of the wake's kinetic-energy budget — so adding them risks double-counting, and the overlap cannot be bounded without a full control-volume energy balance. P_net therefore uses *exclusive accounting*; ΔΦ is still measured and reported alongside as a wake-state diagnostic (a stabilizing controller lowers Φ; an agitation controller raises it), which makes P_net a conservative lower bound on any broader benefit.
 
 with
 
@@ -74,10 +77,9 @@ with
 |---|---|---|
 | P_saved | ΔCd · ½ ρ U³ D | `max(Cd_base − Cd_ctrl, 0) · ½U0³D` |
 | P_act | actuator work rate, ⟨∫_V f·u dV⟩ | exact momentum injection: `⟨Σ F·u⟩` |
-| T Ṡ_extra | extra resolved dissipation (entropy production) | `Φ_ctrl − Φ_base`, Φ = ∫ 2μ S:S dV |
 | P_sense | sensing + computation allowance | `c_p · f_ctrl` (swept parameter) |
 
-The sign convention of the dissipation term matters and is part of the metric's content: a controller that *stabilizes* the wake (as opposition control does) *lowers* Φ, so T Ṡ_extra < 0 and the term becomes a *credit*. A controller that adds small-scale forcing raises Φ — a hidden cost ΔCd never sees.
+
 
 ### 3.2 Units
 
@@ -94,7 +96,7 @@ Every conversion used in this paper is checked three times and annotated in `src
 
 ### 3.3 What the metric deliberately includes and excludes
 
-P_net charges the controller with *everything inside the fluid boundary of the accounting volume*: actuator work injected as force·velocity, and the entropy produced by the modified flow. It excludes (and we state this explicitly): the electrical-to-mechanical efficiency of real actuators (multiply P_act by 1/η_elec − 1 to include it — this only makes negative controllers worse and positive ones harder), the mass-flow cost of zero-net-mass vs. mass-injecting actuators, and structural weight. The sensing term P_sense is left as an explicit, swept allowance c_p rather than pretending it is zero or infinite.
+P_net charges the controller with *everything inside the fluid boundary of the accounting volume*: actuator work injected as force·velocity, netted against the drag-power channel. The dissipation change is measured but kept outside the ledger (diagnostic only; §3.1). It excludes (and we state this explicitly): the electrical-to-mechanical efficiency of real actuators (multiply P_act by 1/η_elec − 1 to include it — this only makes negative controllers worse and positive ones harder), the mass-flow cost of zero-net-mass vs. mass-injecting actuators, and structural weight. The sensing term P_sense is left as an explicit, swept allowance c_p rather than pretending it is zero or infinite.
 
 ---
 
@@ -137,13 +139,15 @@ An RL environment (Gym-style, `src/rl.py`) and a PPO training pipeline (`colab/`
 
 All quantities are lattice units per span; statistics over the last 30,000 of 60,000 steps (sampled every 10 steps; dissipation every 200 steps). ΔCd = Cd_base − Cd_ctrl (positive = drag reduction).
 
-| Controller | Cd ± σ | Cl_rms | St | ΔCd | P_saved | P_act | T Ṡ_extra | P_net (c=0) | P_net (c=10⁻²) |
+| Controller | Cd ± σ (corr.) | Cl_rms | St | ΔCd | P_saved | P_act | ΔΦ (diag.) | P_net (c=0) | P_net (c=10⁻²) |
 |---|---|---|---|---|---|---|---|---|---|
-| baseline | 1.567 ± 0.009 | 0.284 | 0.180 | — | — | — | — | — | — |
-| steady (F0/4) | 1.567 ± 0.007 | 0.283 | 0.180 | −0.0005 | 4.8×10⁻⁶ | 3.28×10⁻⁴ | +1.4×10⁻⁵ | **−3.37×10⁻⁴** | −1.34×10⁻³ |
-| steady (F0) | 1.565 ± 0.004 | 0.284 | 0.180 | −0.0023 | 2.3×10⁻⁵ | 1.35×10⁻³ | +6.3×10⁻⁵ | **−1.39×10⁻³** | −2.39×10⁻³ |
-| periodic (St) | 1.564 ± 0.012 | 0.280 | 0.180 | −0.0027 | 2.7×10⁻⁵ | 6.67×10⁻⁴ | +2.7×10⁻⁵ | **−6.67×10⁻⁴** | −1.67×10⁻³ |
-| opposition | 1.483 ± 0.016 | 0.171 | 0.167 | **+0.0841** | 8.41×10⁻⁴ | −3.6×10⁻⁶ | **−1.71×10⁻⁴** | **+1.02×10⁻³** | +1.6×10⁻⁵ |
+| baseline | 1.567 ± 0.001 | 0.284 | 0.180 | — | — | — | — | — | — |
+| steady (F0/4) | 1.567 ± 0.001 | 0.283 | 0.180 | −0.0005 | 4.8×10⁻⁶ | 3.28×10⁻⁴ | +1.4×10⁻⁵ | **−3.23×10⁻⁴** | −1.32×10⁻³ |
+| steady (F0) | 1.565 ± 0.000 | 0.284 | 0.180 | −0.0023 | 2.3×10⁻⁵ | 1.35×10⁻³ | +6.3×10⁻⁵ | **−1.32×10⁻³** | −2.32×10⁻³ |
+| periodic (St) | 1.564 ± 0.004 | 0.280 | 0.180 | −0.0027 | 2.7×10⁻⁵ | 6.67×10⁻⁴ | +2.7×10⁻⁵ | **−6.39×10⁻⁴** | −1.64×10⁻³ |
+| opposition | 1.483 ± 0.001 | 0.171 | 0.167 | **+0.0841** | 8.41×10⁻⁴ | −3.6×10⁻⁶ | **−1.7×10⁻⁴** | **+8.45×10⁻⁴** | −1.6×10⁻⁴ |
+
+± = block-corrected standard error of the mean (§5.6). For opposition, NPSR = P_net/P_saved = 1.005 at c_p = 0.
 
 ### 5.2 Finding 1: ΔCd is nearly blind here; P_net is not
 
@@ -153,16 +157,14 @@ All three open-loop controllers *increase* drag slightly (ΔCd < 0, |ΔCd| ≤ 0
 - **Periodic forcing** at the shedding frequency spends **24×** its drag effect.
 - **Quarter-amplitude blowing** spends **68×** its drag effect.
 
-Under ΔCd these controllers look harmless; under P_net they are engineering dead ends at any amplitude tested. This is the audit's central observation made concrete: *a controller class can populate the literature with "insignificant" drag results that are, in energy terms, catastrophic.*
+Under ΔCd these controllers look harmless; under P_net they are energy sinks at both amplitudes tested (P_net = −3.2×10⁻⁴, −1.3×10⁻³, −6.4×10⁻⁴ at c_p = 0 for quarter-amplitude, full-amplitude, and periodic forcing). We claim this only for the tested parameter range. This is the audit's central observation made concrete: *a controller class can populate the literature with "insignificant" drag results that are, in energy terms, catastrophic.*
 
-### 5.3 Finding 2: opposition control is net-positive — and ΔCd understates it
+### 5.3 Finding 2: opposition control is net-positive under exclusive accounting
 
-Opposition control achieves ΔCd = +0.0841 (5.4%), Cl_rms falls 40% (0.284 → 0.171), and the shedding slows (St 0.180 → 0.167, FFT-confirmed) — the classic signature of wake stabilization. But the thermodynamic ledger reveals more:
+Opposition control achieves ΔCd = +0.0841 ± 0.0014 (5.4%; 61σ, §5.6), Cl_rms falls 40% (0.284 → 0.171), and the shedding slows (St 0.180 → 0.167, FFT-confirmed) — the classic signature of wake stabilization. The exclusive ledger (§3.1) gives P_net = +8.45×10⁻⁴ ± 1.4×10⁻⁵ at c_p = 0 (NPSR = 1.005). Two auxiliary observations complete the picture, neither credited in that number:
 
-1. **The wake dissipation drops 5.0%** (Φ: 0.00343 → 0.00329), so T Ṡ_extra = −1.71×10⁻⁴ — an additional ~20% on top of the drag saving.
-2. **The mean actuator work rate is ≈ 0** (−3.6×10⁻⁶): the opposition jets alternate blowing and suction, and on balance extract as much work from the flow as they inject. With idealized momentum actuators we therefore report P_net both with P_act = 0 and with |P_act|; the sign of the conclusion is unchanged (P_net = +1.02×10⁻³ vs. +1.01×10⁻³).
-
-The total net benefit (+1.02×10⁻³) exceeds the ΔCd-implied saving (8.41×10⁻⁴) by ~21%. A reader of the conventional metric sees "5.4%"; the thermodynamic accounting shows the true return on the control investment is larger still — and identifies *why*: feedback that suppresses vortex shedding does not fight the flow, it reduces the entropy the flow produces.
+1. **The wake dissipation drops 4.9%** (Φ: 0.00351 → 0.00334), so ΔΦ = −1.7×10⁻⁴ as a *diagnostic*. Because drag power and dissipation are coupled channels of the same kinetic-energy budget (§3.1), we deliberately do not add this to P_net — crediting it would be the double-counting risk. The term is also grid-sensitive: at the refined grid the reduction is −1.1% (§5.5).
+2. **The mean actuator work rate is ≈ 0** (−3.6×10⁻⁶), but a near-zero mean alone does not make the actuator free. The resolved ledger (same 30,000-step window): the jets inject P⁺_act = 2.2×10⁻⁷ (14% of samples) and extract P⁻_act = −3.7×10⁻⁶ (86% of samples). The conclusion survives every cost model: (a) ideal recovery: P_net = +8.45×10⁻⁴; (b) worst case (every sample charged at |P_act|): +8.38×10⁻⁴ — a 0.4% change; (c) real hardware: if the electricity-to-fluid-work efficiency exceeds ≈ 0.4%, the electrical input stays below the net benefit. Caveat stated plainly: the 0.4% floor is a *conditional bound derived from the fluid-side ledger at c_p = 0*, not a measured hardware property, and it tightens as the sensing allowance grows (at c_p = 10⁻³ it is ≈ 0.43%).
 
 ### 5.4 Finding 3: the break-even sensing budget is measurable
 
@@ -170,19 +172,37 @@ The sensing/computation allowance P_sense = c_p · f_ctrl is the one term whose 
 
 | c_p | P_net (opposition) | P_net (all open-loop) |
 |---|---|---|
-| 0 | +1.02×10⁻³ | negative |
-| 10⁻² | **+1.6×10⁻⁵** (break-even near here) | negative |
-| >10⁻² | negative | negative |
+| 0 | +8.45×10⁻⁴ | negative |
+| 4×10⁻³ | +4.5×10⁻⁴ | negative |
+| 8.4×10⁻³ | **≈ 0** (break-even) | negative |
+| >8.4×10⁻³ | negative | negative |
 
-Opposition control survives any actuator-efficiency penalty (its P_act ≈ 0 margin is structural: the balance is dominated by P_saved plus the dissipation credit), but it *cannot* survive an arbitrarily expensive sensing/computation chain: the break-even sits at c_p ≈ 1.0×10⁻² (lattice power units per unit control bandwidth). This converts a fluid-dynamics result into an explicit hardware energy budget — the kind of number a designer actually needs, and one that ΔCd mathematically cannot express.
+Opposition control survives any actuator-efficiency penalty down to the ≈ 0.4% conditional floor (its P_act ≈ 0 margin is structural: under exclusive accounting the balance is dominated by P_saved), but it *cannot* survive an arbitrarily expensive sensing/computation chain: with P_net(c_p=0) = +8.45×10⁻⁴ and f_ctrl = 0.1, the break-even sits at c_p = P_net/f_ctrl ≈ 8.4×10⁻³ (standard resolution) and ≈ 2.2×10⁻³ (refined grid). This converts a fluid-dynamics result into an explicit hardware energy budget — the kind of number a designer actually needs, and one that ΔCd mathematically cannot express.
 
 ### 5.5 Finding 4: P_net has an interior optimum in amplitude
 
-P_act scales linearly with actuator amplitude; P_saved does not (here it *reverses sign* between F0/4 and F0). Consequently P_net is a nonlinear function of amplitude with an interior optimum — which the steady-blowing pair brackets from above: F0/4 is the least-bad open-loop choice (P_net = −3.37×10⁻⁴), and both straddle the point where the drag response saturates and reverses. Locating such optima *requires* the metric; a ΔCd-only study cannot even define what is being optimized (Fig. `results/eta_budget.png`).
+P_act scales linearly with actuator amplitude; P_saved does not (here it *reverses sign* between F0/4 and F0). Consequently P_net is a nonlinear function of amplitude with an interior optimum — which the steady-blowing pair brackets from above: F0/4 is the least-bad open-loop choice (P_net = −3.23×10⁻⁴), and both straddle the point where the drag response saturates and reverses. Locating such optima *requires* the metric; a ΔCd-only study cannot even define what is being optimized (Fig. `results/eta_budget.png`).
 
 ### 5.6 Statistical robustness
 
-Each Cd mean is computed over ~3,000 samples (30,000 steps / 10) spanning ≈ 26 shedding periods; standard deviations are quoted in the table. The ranking of P_net across controllers is unchanged when the dissipation term is computed over either half of the averaging window, and when c_p is swept over [0, 10⁻¹]. The sign of P_net for every controller is therefore robust to all accounting choices we can vary.
+Each Cd mean in the main table is computed over 3,000 samples (one every 10 lattice steps) spanning ≈ 26 shedding periods, but the samples are temporally correlated, so we use block-corrected errors. The integrated autocorrelation time of the Cd series is τ_int ≈ 86 steps (baseline) and ≈ 93 steps (opposition) — small against T_shed ≈ 1,155 steps — giving effective sample sizes N_eff = N/(2τ_int) ≈ 170/160 and corrected standard errors ±0.0007 / ±0.0012. (Periodic forcing has τ_int ≈ 1,224 steps — slow amplitude modulation; its ±0.0035 error absorbs this.) P_net uncertainty is propagated in quadrature from the two Cd errors (scaled by ½ρU³D) and the mean actuator power: opposition at c_p = 0 gives +8.45×10⁻⁴ ± 1.4×10⁻⁵ (61σ); ΔCd = 0.0841 ± 0.0014 (61σ). On the refined grid: +2.16×10⁻⁴ ± 1.6×10⁻⁵ (14σ) — the net-positive verdict is statistically established at both resolutions. The open-loop drag changes (|ΔCd| ≤ 0.003) are not individually resolvable from zero; their negative-P_net verdicts rest on the actuator cost alone (24–68× any conceivable saving). The ranking is unchanged when ΔΦ is computed over either half of the averaging window and when c_p is swept over [0, 10⁻¹].
+
+### 5.7 Grid sensitivity of the central result
+
+The baseline and opposition runs were repeated on a refined grid (560×336, D = 28, same 8.3% blockage, same physical gains):
+
+| | D=20 (400×240) | D=28 (560×336) |
+|---|---|---|
+| Cd (base / opp) | 1.567 / 1.483 | 1.580 / 1.563 |
+| ΔCd | 0.0841 ± 0.0014 (5.4%) | 0.0165 ± 0.0011 (1.0%) |
+| Φ (base / opp) | 0.00351 / 0.00334 | 0.00519 / 0.00514 |
+| ΔΦ (diag.) | −4.9% | −1.1% |
+| P_act (mean) | −3.6×10⁻⁶ | +1.5×10⁻⁵ |
+| P_net (c_p = 0) | +8.45(14)×10⁻⁴ | +2.16(16)×10⁻⁴ |
+| NPSR | 1.005 | 0.94 |
+| break-even c_p | 8.4×10⁻³ | 2.2×10⁻³ |
+
+The sign survives refinement — and, with block-corrected errors propagated, the refined value is itself statistically established (14σ), not merely consistent in sign. The magnitudes do not converge (both ΔCd and ΔΦ shrink substantially), so the coarse-grid values must be read as resolution-dependent, with the refined grid the more conservative estimate. Two confounds prevent calling the refined value converged: first-order-accurate bounce-back at the cylinder, and the feedback gain K was not nondimensionalized between grids (known to move the opposition-control operating point). Coarse grids overstate the benefit, so the qualitative claim is the conservative one.
 
 ---
 
@@ -202,15 +222,17 @@ Each Cd mean is computed over ~3,000 samples (30,000 steps / 10) spanning ≈ 26
 
 1. **Two-dimensional flow at a single Reynolds number.** 2D wakes over-estimate coherent-structure persistence; three-dimensional effects at Re = 100 (mode A instability) modify the wake but not the *accounting logic*. The Reynolds robustness of the ranking should be verified at Re = 3900 and on a second geometry (NACA0012) — the pipeline and compute budget for both are included in the released plan (`docs/LOW_BUDGET_PLAN_EN.md`).
 2. **Idealized momentum actuators.** No electrical-efficiency factor, no mass-flow penalty, no plasma kinetics. All of these make negative controllers worse and the positive controller harder — the *ranking* conclusions are conservative; the absolute P_net values are optimistic bounds.
-3. **Opposition P_act ≈ 0 is an artifact of idealized actuation.** Real actuators cannot extract work; the honest reading is "P_act ≤ 3.6×10⁻⁶", i.e. the actuator cost is negligible at this gain — which is the physically meaningful statement.
+3. **Opposition P_act ≈ 0 is an artifact of idealized actuation.** Real actuators cannot extract work; the honest reading is a *cost ledger* (P⁺_act = 2.2×10⁻⁷, P⁻_act = −3.7×10⁻⁶), and even charging every sample at |P_act| leaves the verdict unchanged. What remains untested is the electrical input of a physical device, bounded only through the ≈ 0.4% efficiency floor — a conditional bound from the fluid-side ledger at c_p = 0, not a measured hardware property, and it tightens as the sensing allowance grows.
 4. **Blockage.** Absolute Cd carries a +8–18% geometry offset, quantified by the 4.2%-blockage run; all Δ-quantities are immune.
-5. **Single controller per family.** ARL/PPO policy (released environment) will populate the learned-controller column; its known reward-hacking pathologies (2606.06227) make it the most important future entry in the table.
+5. **Grid and scheme sensitivity.** The central result is tested at two resolutions (§5.7): the sign of P_net survives (at 14σ on the refined grid), but the magnitudes shrink roughly fourfold, and the gain was not nondimensionalized between grids. A third refinement, gain rescaling, alternative collision operators, and a Richardson extrapolation remain future work.
+6. **Single controller per family / limited parameter range.** Each open-loop family was tested at one or two settings only; all open-loop conclusions are claims about the tested settings. An RL/PPO policy (released environment) will populate the learned-controller column; its known reward-hacking pathologies (2606.06227) make it the most important future entry in the table.
+7. **Single-coder keyword-level audit.** Coded by one author; after external review every entry was re-verified from the full texts and six papers were removed with documented reasons, leaving n = 9. Independent double coding is required before treating the percentages as field-level estimates.
 
 ---
 
 ## 8. Conclusions
 
-We proposed a single, named, unit-consistent thermodynamic metric (P_net / NPSR) for active flow control, audited the reporting practice that motivates it (40% net balances, ~47% mixed definitions across qualifying recent AFC papers), and demonstrated on a validated canonical testbed that the conventional drag metric and the thermodynamic metric give qualitatively different verdicts: three "negligible" open-loop controllers are strictly wasteful (spending 24–68× their drag effect), while opposition control is the only net-positive controller (+1.02×10⁻³, with its benefit understated by ~20% under ΔCd) — up to a measurable break-even sensing budget of c_p ≈ 10⁻².
+We proposed a single, named, unit-consistent thermodynamic accounting (P_net, with NPSR as its dimensionless companion) for active flow control, audited the reporting practice that motivates it (44% of 9 qualifying recent AFC papers report any actuator power; 33% present a net balance), and demonstrated on a canonical testbed that the conventional drag metric and the thermodynamic metric give qualitatively different verdicts: three "negligible" open-loop controllers are strictly wasteful (spending 24–68× their drag effect), while opposition control is the only net-positive controller (+8.4×10⁻⁴ ± 1.4×10⁻⁵ standard resolution; +2.2×10⁻⁴ ± 1.6×10⁻⁵ refined — both significant) — up to a measurable break-even sensing budget of c_p ≈ 8.4×10⁻³ (standard) or 2.2×10⁻³ (refined). The dissipation change is reported as a diagnostic, never credited, so the ledger is conservative by construction.
 
 The metric costs one extra field per simulation (the dissipation integral) and one honest row per paper (the actuator-power definition). We believe it should become standard reporting practice, and we release everything needed to compute it.
 
@@ -234,14 +256,15 @@ Md Mushfiqur Rahim: conceptualization, methodology, software (solver, controller
 
 *Corpus references (arXiv IDs as indexed in the companion dataset):*
 
-1. [2606.06227] — reward hacking in RL flow control; incomplete cost accounting.
-2. [2609.37149], [2612.04346] — thermodynamic uncertainty relations; quantum violation.
-3. [2608.03619] — entropy-production lower bounds from two-time correlations.
-4. [2606.30484] — opposition control with wall sensors (sensor-limited setup).
-5. [2604.26481], [2512.03613] — jet-actuator configurations and evaluation.
-6. [2601.15015] — FluidGym: RL flow-control benchmark platform.
-7. [2602.15512] — 2026 FPUT review; open problems in anomalous transport.
-8. [2611.32961] — memory-dependent resetting transport.
+1. [2612.20283] — evaluation-methodology critique of the HydroGym RL-fluids platform (motivates the audit).
+2. [2606.06227] — reward hacking in RL flow control; incomplete cost accounting.
+3. [2609.37149], [2612.04346] — thermodynamic uncertainty relations; quantum violation.
+4. [2608.03619] — entropy-production lower bounds from two-time correlations.
+5. [2606.30484] — opposition control with wall sensors (sensor-limited setup).
+6. [2604.26481], [2512.03613] — jet-actuator configurations and evaluation.
+7. [2601.15015] — FluidGym: RL flow-control benchmark platform.
+8. [2602.15512] — 2026 FPUT review; open problems in anomalous transport.
+9. [2611.32961] — memory-dependent resetting transport.
 
 *Classical references:*
 
@@ -253,7 +276,7 @@ Md Mushfiqur Rahim: conceptualization, methodology, software (solver, controller
 14. Z. Guo, C. Zheng, B. Shi, Phys. Rev. E (2002) — forcing scheme in the LBM.
 15. T. Krüger et al., *The Lattice Boltzmann Method* (Springer, 2017).
 
-*Full audit rows and keyword lists: `results/corpus_audit.json`; corpus metadata: `metadata.json` in the companion dataset.*
+*Full audit rows, exclusion record, and keyword lists: `results/corpus_audit_corrected.json` (supersedes `results/corpus_audit.json`); corpus metadata: `metadata.json` in the companion dataset.*
 
 ---
 
@@ -268,7 +291,7 @@ The complete, tested conversion (including the ρ-normalization for 2D-per-span 
 
 ## Appendix B — Audit details
 
-Keyword lists, per-paper rows, and the inclusion criteria for "qualifying AFC paper" are in `results/corpus_audit.json` and `src/audit.py`. The audit is keyword-level; a full manual audit of the 15 qualifying papers is flagged as future work in §2.
+Keyword lists, per-paper rows, the exclusion record, and the inclusion criteria are in `results/corpus_audit_corrected.json` and `src/audit.py`. Following external review every initially qualifying paper was re-verified from the full text; six were removed (2607.13496 passive discs; 2603.02779 passive wall heating; 2611.13399, 2610.29867, 2611.31789 no actuation/control loop; 2601.06955 identification study). The audit is keyword-level, single coder; independent double coding is flagged as future work.
 
 ## Appendix C — Reproducibility
 
