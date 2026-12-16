@@ -81,7 +81,7 @@ Reports drag (or lift) benefit only & $\sim$47\% \\
 \end{tabular}
 \end{table*}
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{../results/audit_bars.png}
 \caption{Power-accounting practice across the 15 qualifying AFC papers. Reporting is sporadic and definitionally inconsistent: fewer than half present any net balance, and aerodynamic versus electrical power definitions are used interchangeably.}
@@ -151,7 +151,7 @@ $St$ & $0.180$ (FFT-confirmed) & $0.165$ -- $0.17$ & $0.170$ \\
 
 $C_L^{\mathrm{rms}}$ and $St$ fall inside the reference range. The $C_D$ offset is a geometry effect: halving the blockage ratio ($D/H$, from $8.3\%$ to $4.2\%$, with the inlet moved from $4D$ to $10D$ upstream) removes ${\sim}55\%$ of the offset and brings $St$ within $3\%$ of the unconfined value.
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{../results/cd_validation.png}
 \caption{Domain-independence validation: running-mean $C_D$ for the standard domain (8.3\% blockage) and the wide domain (4.2\% blockage). Dotted lines mark the averaging-window means; the ${\sim}0.12$ offset is the documented blockage effect.}
@@ -205,7 +205,7 @@ All three open-loop controllers \emph{increase} drag slightly ($\Delta C_D < 0$,
 \end{itemize}
 Under $\Delta C_D$ these controllers look harmless; under \etht{} they are energy sinks at both amplitudes tested. We claim this only for the tested parameter range; whether other amplitudes or waveforms of steady/periodic blowing could achieve net-positive operation is open. This is the audit's central observation made concrete: \emph{a controller class can populate the literature with ``insignificant'' drag results that are, in energy terms, catastrophic.}
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{../results/drag_power_scatter.png}
 \caption{The audit's central finding in one plot: every controller's position on the drag-reduction axis versus the actuator power it consumes (normalized by the baseline drag power). The open-loop controllers spend tens of times their drag effect for a drag \emph{increase}; opposition control alone sits at zero actuator cost with a $5.4\%$ saving.}
@@ -235,7 +235,7 @@ The total net benefit ($+1.02\times10^{-3}$) exceeds the $\Delta C_D$-implied sa
 \label{fig:clpsd}
 \end{figure*}
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{../results/ranking_flip.png}
 \caption{Ranking of controllers under the old metric ($\Delta C_D$) versus \etht{} (sensing allowance swept). The open-loop controllers cluster harmlessly near zero under $\Delta C_D$ but are strictly negative under \etht{}.}
@@ -284,7 +284,7 @@ $>10^{-2}$ & negative & negative \\
 
 Opposition control survives any actuator-efficiency penalty down to the ${\approx}0.3\%$ floor computed above (its $P_{\mathrm{act}} \approx 0$ margin is structural: the balance is dominated by $P_{\mathrm{saved}}$ plus the dissipation credit), but it \emph{cannot} survive an arbitrarily expensive sensing/computation chain: the break-even sits at $c_p \approx 1.0\times10^{-2}$ (lattice power units per unit control bandwidth). This converts a fluid-dynamics result into an explicit hardware energy budget --- the kind of number a designer actually needs, and one that $\Delta C_D$ mathematically cannot express.
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{../results/eta_vs_sensing.png}
 \caption{\etht{} as a function of the sensing/computation allowance $c_p$ (log scale). Dotted vertical lines mark each controller's break-even: opposition control tolerates $c_p$ up to ${\sim}10^{-2}$, while every open-loop controller is negative at any $c_p$.}
